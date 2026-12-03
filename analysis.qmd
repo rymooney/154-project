@@ -1,7 +1,7 @@
 ---
 title: "Is Your House Fire-Resiliant? A Machine Learning Approach to Predicting Residential Wildfire Resilience"
 format: html
-author: Veronica DeLeon, Ryan Mooney, Amber Feng
+author: Veronica De Leon, Ryan Mooney, Amber Feng
 ---
 
 #1 Data Selection and Research Question
