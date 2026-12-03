@@ -764,56 +764,55 @@ Distance...Residence.to.Utility.Misc.Structure..gt..120.SQFT
 </section>
 <section id="svm-and-random-forest" class="level1">
 <h1>SVM and Random Forest</h1>
-<p>Linear Support Vector Machine (SVM) We trained a linear-kernel Support Vector Machine (SVM) using the structural characteristics identified during exploratory data analysis (EDA) to classify properties as either Damaged or No Damage. SVMs are supervised machine learning algorithms that classify observations by identifying a decision boundary (hyperplane) that separates different outcome classes. The algorithm identifies the hyperplane that maximizes the margin, or distance, between the boundary and the closest observations from each class. These observations, known as support vectors, are particularly influential in determining the position of the decision boundary.</p>
-<p>We selected the nine structural predictors explored during EDA: structure category, roof construction, eaves, exterior siding, window pane, deck/porch on grade, deck/porch elevated, patio cover/carport attached to the structure, and fence attached to the structure. These characteristics were selected because they represent structural features that may influence a building’s susceptibility to wildfire damage.</p>
-<p>Because all nine predictors are categorical, we first converted them into numerical representations using dummy-variable encoding. This process creates a binary indicator for each category within a predictor, allowing the SVM to incorporate categorical structural characteristics into its classification model. We combined the training and test predictors temporarily when generating the dummy-variable matrix to ensure that both datasets had identical columns and feature representations. We then separated the resulting matrix back into training and test sets.</p>
-<p>We encoded the response variable numerically, assigning 1 to No Damage and 2 to Damaged. We used the LiblineaR package to fit a linear SVM, specifying a cost parameter of 1. We selected this package because it is designed to handle large datasets. The cost parameter controls the trade-off between maximizing the classification margin and penalizing observations that are incorrectly classified or fall within the margin. A linear kernel was selected to provide a computationally efficient approach for fitting the model to our relatively large dataset. library(LiblineaR)</p>
+<p>Linear Support Vector Machine (SVM) We trained a linear-kernel Support Vector Machine (SVM) using the structural characteristics identified during EDA to classify properties as either Damaged or No Damage. SVMs are supervised machine learning algorithms that classify observations by identifying a hyperplane that separates different outcome classes. The algorithm identifies the hyperplane that maximizes the margin between the boundary and the closest observations from each class. These observations, known as support vectors, are influential in determining the position of the decision boundary.</p>
+<p>We selected the nine structural predictors explored during EDA: structure category, roof construction, eaves, exterior siding, window pane, deck/porch on grade, deck/porch elevated, patio cover/carport attached to the structure, and fence attached to the structure.</p>
+<p>Because all nine predictors are categorical, we first converted them into numerical representations using dummy-variable encoding. This process creates a binary indicator for each category within a predictor, allowing the SVM to incorporate categorical characteristics into classification.</p>
+<p>We encoded the response variable numerically, assigning 1 to No Damage and 2 to Damaged. We used the LiblineaR package to fit a linear SVM, specifying a cost parameter of 1. We selected this package because it is designed to handle large datasets. The cost parameter controls the trade-off between maximizing the classification margin and penalizing observations that are incorrectly classified or fall within the margin. A linear kernel was selected to provide a computationally efficient approach for fitting the model to our relatively large dataset.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(LiblineaR)</span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Select structural predictors</span></span>
-<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>predictors <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Structure.Category"</span>,</span>
-<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"X..Roof.Construction"</span>,</span>
-<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"X..Eaves"</span>,</span>
-<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"X..Exterior.Siding"</span>,</span>
-<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">"X..Window.Pane"</span>,</span>
-<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">"X..Deck.Porch.On.Grade"</span>,</span>
-<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">"X..Deck.Porch.Elevated"</span>,</span>
-<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">"X..Patio.Cover.Carport.Attached.to.Structure"</span>,</span>
-<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a>  <span class="st">"X..Fence.Attached.to.Structure"</span></span>
-<span id="cb34-13"><a href="#cb34-13" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb34-14"><a href="#cb34-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-15"><a href="#cb34-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Combine predictors temporarily to ensure identical encoding</span></span>
-<span id="cb34-16"><a href="#cb34-16" aria-hidden="true" tabindex="-1"></a>x_all <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
-<span id="cb34-17"><a href="#cb34-17" aria-hidden="true" tabindex="-1"></a>  fire_train[, predictors],</span>
-<span id="cb34-18"><a href="#cb34-18" aria-hidden="true" tabindex="-1"></a>  fire_test[, predictors]</span>
-<span id="cb34-19"><a href="#cb34-19" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb34-20"><a href="#cb34-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-21"><a href="#cb34-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Convert predictors to categorical variables</span></span>
-<span id="cb34-22"><a href="#cb34-22" aria-hidden="true" tabindex="-1"></a>x_all <span class="ot">&lt;-</span> x_all <span class="sc">|&gt;</span></span>
-<span id="cb34-23"><a href="#cb34-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">everything</span>(), as.factor))</span>
-<span id="cb34-24"><a href="#cb34-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-25"><a href="#cb34-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Create dummy-variable matrix</span></span>
-<span id="cb34-26"><a href="#cb34-26" aria-hidden="true" tabindex="-1"></a>x_all_matrix <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(<span class="sc">~</span> . <span class="sc">-</span> <span class="dv">1</span>, <span class="at">data =</span> x_all)</span>
-<span id="cb34-27"><a href="#cb34-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-28"><a href="#cb34-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Separate training and test predictors</span></span>
-<span id="cb34-29"><a href="#cb34-29" aria-hidden="true" tabindex="-1"></a>x_train <span class="ot">&lt;-</span> x_all_matrix[<span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(fire_train), ]</span>
-<span id="cb34-30"><a href="#cb34-30" aria-hidden="true" tabindex="-1"></a>x_test <span class="ot">&lt;-</span> x_all_matrix[(<span class="fu">nrow</span>(fire_train) <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">:</span><span class="fu">nrow</span>(x_all_matrix), ]</span>
-<span id="cb34-31"><a href="#cb34-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-32"><a href="#cb34-32" aria-hidden="true" tabindex="-1"></a><span class="co"># Convert response to numeric classes</span></span>
-<span id="cb34-33"><a href="#cb34-33" aria-hidden="true" tabindex="-1"></a>y_train <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(fire_train<span class="sc">$</span>binary_damage <span class="sc">==</span> <span class="st">"Damaged"</span>, <span class="dv">2</span>, <span class="dv">1</span>)</span>
-<span id="cb34-34"><a href="#cb34-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-35"><a href="#cb34-35" aria-hidden="true" tabindex="-1"></a><span class="co"># Train linear SVM</span></span>
-<span id="cb34-36"><a href="#cb34-36" aria-hidden="true" tabindex="-1"></a>svm_model <span class="ot">&lt;-</span> <span class="fu">LiblineaR</span>(</span>
-<span id="cb34-37"><a href="#cb34-37" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> x_train,</span>
-<span id="cb34-38"><a href="#cb34-38" aria-hidden="true" tabindex="-1"></a>  <span class="at">target =</span> y_train,</span>
-<span id="cb34-39"><a href="#cb34-39" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="dv">2</span>,</span>
-<span id="cb34-40"><a href="#cb34-40" aria-hidden="true" tabindex="-1"></a>  <span class="at">cost =</span> <span class="dv">1</span>,</span>
-<span id="cb34-41"><a href="#cb34-41" aria-hidden="true" tabindex="-1"></a>  <span class="at">bias =</span> <span class="dv">1</span></span>
-<span id="cb34-42"><a href="#cb34-42" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>predictors <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Structure.Category"</span>,</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"X..Roof.Construction"</span>,</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"X..Eaves"</span>,</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"X..Exterior.Siding"</span>,</span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"X..Window.Pane"</span>,</span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">"X..Deck.Porch.On.Grade"</span>,</span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">"X..Deck.Porch.Elevated"</span>,</span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">"X..Patio.Cover.Carport.Attached.to.Structure"</span>,</span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">"X..Fence.Attached.to.Structure"</span></span>
+<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb34-13"><a href="#cb34-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-14"><a href="#cb34-14" aria-hidden="true" tabindex="-1"></a><span class="co"># combine predictors for encoding</span></span>
+<span id="cb34-15"><a href="#cb34-15" aria-hidden="true" tabindex="-1"></a>x_all <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb34-16"><a href="#cb34-16" aria-hidden="true" tabindex="-1"></a>  fire_train[, predictors],</span>
+<span id="cb34-17"><a href="#cb34-17" aria-hidden="true" tabindex="-1"></a>  fire_test[, predictors]</span>
+<span id="cb34-18"><a href="#cb34-18" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb34-19"><a href="#cb34-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-20"><a href="#cb34-20" aria-hidden="true" tabindex="-1"></a><span class="co"># convert predictors to categorical variables</span></span>
+<span id="cb34-21"><a href="#cb34-21" aria-hidden="true" tabindex="-1"></a>x_all <span class="ot">&lt;-</span> x_all <span class="sc">|&gt;</span></span>
+<span id="cb34-22"><a href="#cb34-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">everything</span>(), as.factor))</span>
+<span id="cb34-23"><a href="#cb34-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-24"><a href="#cb34-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Create dummy-variable matrix</span></span>
+<span id="cb34-25"><a href="#cb34-25" aria-hidden="true" tabindex="-1"></a>x_all_matrix <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(<span class="sc">~</span> . <span class="sc">-</span> <span class="dv">1</span>, <span class="at">data =</span> x_all)</span>
+<span id="cb34-26"><a href="#cb34-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-27"><a href="#cb34-27" aria-hidden="true" tabindex="-1"></a><span class="co"># Separate training and test predictors</span></span>
+<span id="cb34-28"><a href="#cb34-28" aria-hidden="true" tabindex="-1"></a>x_train <span class="ot">&lt;-</span> x_all_matrix[<span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(fire_train), ]</span>
+<span id="cb34-29"><a href="#cb34-29" aria-hidden="true" tabindex="-1"></a>x_test <span class="ot">&lt;-</span> x_all_matrix[(<span class="fu">nrow</span>(fire_train) <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">:</span><span class="fu">nrow</span>(x_all_matrix), ]</span>
+<span id="cb34-30"><a href="#cb34-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-31"><a href="#cb34-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Convert response to numeric</span></span>
+<span id="cb34-32"><a href="#cb34-32" aria-hidden="true" tabindex="-1"></a>y_train <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(fire_train<span class="sc">$</span>binary_damage <span class="sc">==</span> <span class="st">"Damaged"</span>, <span class="dv">2</span>, <span class="dv">1</span>)</span>
+<span id="cb34-33"><a href="#cb34-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-34"><a href="#cb34-34" aria-hidden="true" tabindex="-1"></a><span class="co"># linear SVM</span></span>
+<span id="cb34-35"><a href="#cb34-35" aria-hidden="true" tabindex="-1"></a>svm_model <span class="ot">&lt;-</span> <span class="fu">LiblineaR</span>(</span>
+<span id="cb34-36"><a href="#cb34-36" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> x_train,</span>
+<span id="cb34-37"><a href="#cb34-37" aria-hidden="true" tabindex="-1"></a>  <span class="at">target =</span> y_train,</span>
+<span id="cb34-38"><a href="#cb34-38" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="dv">2</span>,</span>
+<span id="cb34-39"><a href="#cb34-39" aria-hidden="true" tabindex="-1"></a>  <span class="at">cost =</span> <span class="dv">1</span>,</span>
+<span id="cb34-40"><a href="#cb34-40" aria-hidden="true" tabindex="-1"></a>  <span class="at">bias =</span> <span class="dv">1</span></span>
+<span id="cb34-41"><a href="#cb34-41" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>After training the SVM, we evaluated its classification performance using the test dataset. We measured accuracy, sensitivity, and specificity to assess the model’s ability to distinguish between damaged and undamaged properties.</p>
-<p>Accuracy measures the proportion of all observations that were correctly classified, providing an overall measure of model performance. However, because our dataset contains two damage classes, accuracy alone may not fully characterize the model’s ability to distinguish between them. Sensitivity measures the proportion of actually damaged properties that the model correctly identifies as Damaged. This metric is particularly important for our research question because it indicates how effectively the model identifies properties that experienced wildfire damage. Specificity measures the proportion of properties with No Damage that the model correctly identifies as No Damage. This provides a complementary measure of the model’s ability to recognize structures that remained undamaged.</p>
+<p>Accuracy measures the proportion of all observations that were correctly classified, providing an overall measure of model performance. Sensitivity measures the proportion of actually damaged properties that the model correctly identifies as Damaged. Specificity measures the proportion of properties with No Damage that the model correctly identifies as No Damage.</p>
 <p>We first evaluated the model using the test dataset, which was not used during model training. We generated predictions and compared them with the actual damage classifications to construct a confusion matrix. We then calculated accuracy, sensitivity, and specificity.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Predict test outcomes</span></span>
@@ -832,7 +831,7 @@ Distance...Residence.to.Utility.Misc.Structure..gt..120.SQFT
 <span id="cb35-14"><a href="#cb35-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"No Damage"</span>, <span class="st">"Damaged"</span>)</span>
 <span id="cb35-15"><a href="#cb35-15" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb35-16"><a href="#cb35-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-17"><a href="#cb35-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Create confusion matrix</span></span>
+<span id="cb35-17"><a href="#cb35-17" aria-hidden="true" tabindex="-1"></a><span class="co"># confusion matrix</span></span>
 <span id="cb35-18"><a href="#cb35-18" aria-hidden="true" tabindex="-1"></a>test_table <span class="ot">&lt;-</span> <span class="fu">table</span>(</span>
 <span id="cb35-19"><a href="#cb35-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">Actual =</span> test_actual,</span>
 <span id="cb35-20"><a href="#cb35-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">Predicted =</span> test_predictions</span>
@@ -842,8 +841,8 @@ Distance...Residence.to.Utility.Misc.Structure..gt..120.SQFT
 <div class="cell-output cell-output-stdout">
 <pre><code>           Predicted
 Actual      No Damage Damaged
-  No Damage     10285     440
-  Damaged        3110   12551</code></pre>
+  No Damage     10431     444
+  Damaged        2969   12542</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate test accuracy</span></span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>test_accuracy <span class="ot">&lt;-</span> <span class="fu">mean</span>(test_predictions <span class="sc">==</span> test_actual)</span>
@@ -858,15 +857,15 @@ Actual      No Damage Damaged
 <span id="cb37-11"><a href="#cb37-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb37-12"><a href="#cb37-12" aria-hidden="true" tabindex="-1"></a>test_accuracy</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.865459</code></pre>
+<pre><code>[1] 0.8706511</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>test_sensitivity</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.8014175</code></pre>
+<pre><code>[1] 0.8085875</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>test_specificity</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.9589744</code></pre>
+<pre><code>[1] 0.9591724</code></pre>
 </div>
 </div>
 <p>Next, we evaluated the model on the training dataset to compare its performance with the test results. Comparing training and test performance helps us identify potential signs of overfitting or underfitting. Overfitting may occur when a model performs substantially better on the training data than on the test data, suggesting that it has learned patterns specific to the training observations that do not generalize well. Conversely, similarly low performance across both datasets may indicate that the model is underfitting and failing to capture important patterns in the data.</p>
@@ -897,8 +896,8 @@ Actual      No Damage Damaged
 <div class="cell-output cell-output-stdout">
 <pre><code>           Predicted
 Actual      No Damage Damaged
-  No Damage     41879    1810
-  Damaged       11813   50043</code></pre>
+  No Damage     41612    1927
+  Damaged       11872   50134</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate training accuracy</span></span>
 <span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>train_accuracy <span class="ot">&lt;-</span> <span class="fu">mean</span>(train_predictions <span class="sc">==</span> train_actual)</span>
@@ -913,15 +912,15 @@ Actual      No Damage Damaged
 <span id="cb45-11"><a href="#cb45-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-12"><a href="#cb45-12" aria-hidden="true" tabindex="-1"></a>train_accuracy</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.8709271</code></pre>
+<pre><code>[1] 0.8692596</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>train_sensitivity</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.8090242</code></pre>
+<pre><code>[1] 0.8085347</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>train_specificity</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.9585708</code></pre>
+<pre><code>[1] 0.9557408</code></pre>
 </div>
 </div>
 <p>Finally, we compared the model’s performance across the training and test datasets using accuracy, sensitivity, and specificity. Presenting these metrics together allows us to evaluate both the model’s overall classification performance and its ability to identify each damage class.</p>
@@ -941,7 +940,7 @@ Actual      No Damage Damaged
 <span id="cb51-13"><a href="#cb51-13" aria-hidden="true" tabindex="-1"></a>  )</span>
 <span id="cb51-14"><a href="#cb51-14" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb51-15"><a href="#cb51-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-16"><a href="#cb51-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Format values as percentages</span></span>
+<span id="cb51-16"><a href="#cb51-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Format percentages</span></span>
 <span id="cb51-17"><a href="#cb51-17" aria-hidden="true" tabindex="-1"></a>model_performance<span class="sc">$</span>Training <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(</span>
 <span id="cb51-18"><a href="#cb51-18" aria-hidden="true" tabindex="-1"></a>  <span class="st">"%.2f%%"</span>, model_performance<span class="sc">$</span>Training <span class="sc">*</span> <span class="dv">100</span></span>
 <span id="cb51-19"><a href="#cb51-19" aria-hidden="true" tabindex="-1"></a>)</span>
@@ -969,18 +968,18 @@ Actual      No Damage Damaged
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Accuracy</td>
-<td style="text-align: left;">87.09%</td>
-<td style="text-align: left;">86.55%</td>
+<td style="text-align: left;">86.93%</td>
+<td style="text-align: left;">87.07%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Sensitivity</td>
-<td style="text-align: left;">80.90%</td>
-<td style="text-align: left;">80.14%</td>
+<td style="text-align: left;">80.85%</td>
+<td style="text-align: left;">80.86%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Specificity</td>
-<td style="text-align: left;">95.86%</td>
-<td style="text-align: left;">95.90%</td>
+<td style="text-align: left;">95.57%</td>
+<td style="text-align: left;">95.92%</td>
 </tr>
 </tbody>
 </table>
