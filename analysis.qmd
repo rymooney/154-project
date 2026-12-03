@@ -223,7 +223,7 @@ fire_data_new |>
   theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1))
 
 
-# Eaves vs. Damage
+#Eaves vs. Damage
 fire_data_new |>
   ggplot(aes(x = X..Eaves, fill = binary_damage)) +
   geom_bar() +
