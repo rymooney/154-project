@@ -200,7 +200,7 @@ fire_data_new |>
 
 ```{r}
 
-# Structure Category vs. Damage
+#Structure Category vs. Damage
 fire_data_new |>
   ggplot(aes(x = Structure.Category, fill = binary_damage)) +
   geom_bar() +
