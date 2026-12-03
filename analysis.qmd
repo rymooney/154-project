@@ -21,10 +21,301 @@ We will begin with data preparation and exploratory data analysis, addressing mi
 #2 Exploratory Data Analysis and Data Preparation
 
 ```{r}
+library(ggplot2)
+library(dplyr)
+```
+
+```{r}
 fire_data <- read.csv("fire-data.csv")
 
 head(fire_data)
 ```
+
+
+# EDA
+```{r}
+fire_data |>
+  ggplot(aes(x = X..Damage)) +
+  geom_bar() +
+  labs(
+    x = "Damage",
+    title = "Counts of Each Damage Type"
+  ) +
+  theme_minimal()
+```
+The main results are either there's no damage or extreme damage. This should be kept in mind when creating and explaining results of our classification models. Also there is very little information about what "inaccessible" means, and very little rows under that category, so we decided to not include it.
+
+```{r}
+fire_data_new <- fire_data |>
+  filter(X..Damage != "Inaccessible")
+
+fire_data_new |>
+  ggplot(aes(x = X..Damage)) +
+  geom_bar() +
+  theme_minimal()
+```
+
+
+Since one of our main questions investigates the predictability of wildfire damage using structural characteristics, we found it important to observe the relationship between some structural characteristics and damage type.
+
+```{r}
+
+# Structure Category vs. Damage
+fire_data_new |>
+  ggplot(aes(x = Structure.Category, fill = X..Damage)) +
+  geom_bar() +
+  labs(
+    x = "Structure Category",
+    title = "Proportion of Each Damage Type per Structure Category"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1))
+
+#Roof Construction vs. Damage
+fire_data_new |>
+  ggplot(aes(x = X..Roof.Construction, fill = X..Damage)) +
+  geom_bar() +
+  labs(
+    x = "Roof Construction Type",
+    title = "Proportion of Each Damage Type per Rooft Construction Type"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1))
+
+# Eaves vs. Damage
+fire_data_new |>
+  ggplot(aes(x = X..Eaves, fill = X..Damage)) +
+  geom_bar() +
+  labs(
+    x = "Eaves Type",
+    title = "Proportion of Each Damage Type per Eaves Type"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1))
+
+
+# Exterior Siding vs. Damage
+fire_data_new |>
+  ggplot(aes(x = X..Exterior.Siding, fill = X..Damage)) +
+  geom_bar() +
+  labs(
+    x = "Exterior Siding",
+    title = "Proportion of Each Damage Type per Exterior Siding Type"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1))
+
+
+# Window Pane vs. Damage
+fire_data_new |>
+  ggplot(aes(x = X..Window.Pane, fill = X..Damage)) +
+  geom_bar() +
+  labs(
+    x = "Window Pane Type",
+    title = "Proportion of Each Damage Type per Window Pane Type"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1))
+
+
+# Deck Porch on Grade vs. Damage
+fire_data_new |>
+  ggplot(aes(x = X..Deck.Porch.On.Grade, fill = X..Damage)) +
+  geom_bar() +
+  labs(
+    x = "Deck Porch on Grade",
+    title = "Proportion of Each Damage Type per Deck Porch on Grade"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1))
+
+
+# Deck Porch on Elevated vs. Damage
+fire_data_new |>
+  ggplot(aes(x = X..Deck.Porch.Elevated, fill = X..Damage)) +
+  geom_bar() +
+  labs(
+    x = "Deck Porch on Elevated",
+    title = "Proportion of Each Damage Type per Deck Porch on Elevated"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1))
+
+
+# Patio Cover Carport Attached to Structure vs. Damage
+fire_data_new |>
+  ggplot(aes(x = X..Patio.Cover.Carport.Attached.to.Structure, fill = X..Damage)) +
+  geom_bar() +
+  labs(
+    x = "Patio Cover",
+    title = "Proportion of Each Damage Type per Patio Cover"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1))
+
+
+# Fence Attached to Structure vs. Damage
+fire_data_new |>
+  ggplot(aes(x = X..Fence.Attached.to.Structure, fill = X..Damage)) +
+  geom_bar() +
+  labs(
+    x = "Fence Type",
+    title = "Proportion of Each Damage Type per Fence Type"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1))
+
+
+```
+
+
+It is also important to look at the limitations of our dataset in terms of missing data.
+```{r}
+list(colSums(is.na(fire_data_new)))
+
+```
+Though there are some missing values for some columns, there are no missing values for the structural characteristics that we are interested in for our models. However, there are zip codes and cities that are missing, which will affect our interactive map.
+
+
+Making damage and no damage binary
+```{r}
+fire_data_new <- fire_data_new |>
+  mutate(binary_damage = case_when(
+    X..Damage == "Affected (>0-10%)" ~ "Damaged",
+    X..Damage == "Minor (10-25%)" ~ "Damaged",
+    X..Damage == "Destroyed (>50%)" ~ "Damaged",
+    X..Damage == "Major (25-50%)" ~ "Damaged",
+    X..Damage == "No Damage" ~ "No Damage"
+  ))
+
+fire_data_new |>
+  ggplot(aes(x = binary_damage)) +
+  geom_bar() +
+  labs(
+    x = "Damage Type",
+    title = "Proportion of Property Damage"
+  ) +
+  theme_minimal()
+```
+
+```{r}
+
+# Structure Category vs. Damage
+fire_data_new |>
+  ggplot(aes(x = Structure.Category, fill = binary_damage)) +
+  geom_bar() +
+  labs(
+    x = "Structure Category",
+    title = "Proportion of Each Damage Type per Structure Category"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1))
+
+#Roof Construction vs. Damage
+fire_data_new |>
+  ggplot(aes(x = X..Roof.Construction, fill = binary_damage)) +
+  geom_bar() +
+  labs(
+    x = "Roof Construction Type",
+    title = "Proportion of Each Damage Type per Rooft Construction Type"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1))
+
+
+# Eaves vs. Damage
+fire_data_new |>
+  ggplot(aes(x = X..Eaves, fill = binary_damage)) +
+  geom_bar() +
+  labs(
+    x = "Eaves Type",
+    title = "Proportion of Each Damage Type per Eaves Type"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1))
+
+
+# Exterior Siding vs. Damage
+fire_data_new |>
+  ggplot(aes(x = X..Exterior.Siding, fill = binary_damage)) +
+  geom_bar() +
+  labs(
+    x = "Exterior Siding",
+    title = "Proportion of Each Damage Type per Exterior Siding Type"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1))
+
+
+# Window Pane vs. Damage
+fire_data_new |>
+  ggplot(aes(x = X..Window.Pane, fill = binary_damage)) +
+  geom_bar() +
+  labs(
+    x = "Window Pane Type",
+    title = "Proportion of Each Damage Type per Window Pane Type"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1))
+
+
+# Deck Porch on Grade vs. Damage
+fire_data_new |>
+  ggplot(aes(x = X..Deck.Porch.On.Grade, fill = binary_damage)) +
+  geom_bar() +
+  labs(
+    x = "Deck Porch on Grade",
+    title = "Proportion of Each Damage Type per Deck Porch on Grade"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1))
+
+
+# Deck Porch on Elevated vs. Damage
+fire_data_new |>
+  ggplot(aes(x = X..Deck.Porch.Elevated, fill = binary_damage)) +
+  geom_bar() +
+  labs(
+    x = "Deck Porch on Elevated",
+    title = "Proportion of Each Damage Type per Deck Porch on Elevated"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1))
+
+
+# Patio Cover Carport Attached to Structure vs. Damage
+fire_data_new |>
+  ggplot(aes(x = X..Patio.Cover.Carport.Attached.to.Structure, fill = binary_damage)) +
+  geom_bar() +
+  labs(
+    x = "Patio Cover",
+    title = "Proportion of Each Damage Type per Patio Cover"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1))
+
+
+# Fence Attached to Structure vs. Damage
+fire_data_new |>
+  ggplot(aes(x = X..Fence.Attached.to.Structure, fill = binary_damage)) +
+  geom_bar() +
+  labs(
+    x = "Fence Type",
+    title = "Proportion of Each Damage Type per Fence Type"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1))
+```
+### Training and Test Data
+
+To split the data into train and test, we just followed the standard 80-20 random split.
+```{r}
+train_id <- sample(1:nrow(fire_data_new), round(0.8*nrow(fire_data_new)))
+fire_train <- fire_data_new[train_id, ]
+fire_test <- fire_data_new[-train_id, ]
+```
+
+
 
 #3 Random Forests and SVM
 
