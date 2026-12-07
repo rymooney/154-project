@@ -4,7 +4,7 @@ format: html
 author: Veronica De Leon, Ryan Mooney, Amber Feng
 ---
 
-# Data Selection and Research Question ?
+# Data Selection and Research Question (testing if i can push)
 
 From January 7 to 31, 2025, 14 destructive wildfires affected the Los Angeles metropolitan area and San Diego County in California, United States. The wildfires killed at least 31 people, forced more than 200,000 to evacuate, destroyed around 20,000 homes and structures, and burned more than 57,529 acres. However, while some houses were completely destroyed, others in the same neighborhoods remained largely intact.
 

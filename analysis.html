@@ -103,8 +103,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="data-selection-and-research-question" class="level1">
-<h1>Data Selection and Research Question ?</h1>
+<section id="data-selection-and-research-question-testing-if-i-can-push" class="level1">
+<h1>Data Selection and Research Question (testing if i can push)</h1>
 <p>From January 7 to 31, 2025, 14 destructive wildfires affected the Los Angeles metropolitan area and San Diego County in California, United States. The wildfires killed at least 31 people, forced more than 200,000 to evacuate, destroyed around 20,000 homes and structures, and burned more than 57,529 acres. However, while some houses were completely destroyed, others in the same neighborhoods remained largely intact.</p>
 <p>In order to understand the reason underneath this contrast in housing damages and to suggest better wildfire mitigation strategies, we decided to investigate whether some structural and environmental characteristics are predictive of residential wildfire resilience. How accurately can machine learning models predict the severity of structural damage? And what are the trade-offs and caveats of different algorithms when predicting residential wildfire resilience? We hope, by answering these questions, more suggestions can be created for better residential construction practices and building regulations.</p>
 <p>We decided to use the CAL FIRE Damage Inspection (DINS) data set, published by the California Department of Forestry and Fire Protection. This data set documents all structures impacted by wild land fire within the California’s Statewide Responsibility Area (SRA) that are inside or within 300 feet of the fire perimeter. Therefore, the population represented by our study is wildfire-exposed residential structures rather than all residential properties in California. Furthermore, as the data author noted on CAL Open DATA website, “Fire damage and poor access are major limiting factors for damage inspectors. All inspections are conducted using a systematic inspection process, however not all structures impacted by the fire may be identified due to these factors.” Therefore, a small margin of error is expected. Severe damage may prevent inspectors from identifying original structural characteristics, introducing potential bias. Therefore, our team’s data preparation will involve addressing missing values, inconsistent entries, and potential class imbalance. Our findings should be interpreted as predictive associations rather than causal relationships, with limited generalization beyond the population represented by the data set due to California’s unique climate and geographic characteristics.</p>
@@ -1347,8 +1347,8 @@ Distance...Residence.to.Utility.Misc.Structure..gt..120.SQFT
 <div class="cell-output cell-output-stdout">
 <pre><code>           Predicted
 Actual      No Damage Damaged
-  No Damage     10275     459
-  Damaged        2960   12692</code></pre>
+  No Damage     10494     457
+  Damaged        2926   12509</code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate test accuracy</span></span>
 <span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>test_accuracy <span class="ot">&lt;-</span> <span class="fu">mean</span>(test_predictions <span class="sc">==</span> test_actual)</span>
@@ -1363,15 +1363,15 @@ Actual      No Damage Damaged
 <span id="cb62-11"><a href="#cb62-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb62-12"><a href="#cb62-12" aria-hidden="true" tabindex="-1"></a>test_accuracy</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.8704237</code></pre>
+<pre><code>[1] 0.8717881</code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>test_sensitivity</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.8108868</code></pre>
+<pre><code>[1] 0.8104308</code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>test_specificity</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.9572387</code></pre>
+<pre><code>[1] 0.9582687</code></pre>
 </div>
 </div>
 <p>Next, we evaluated the model on the training dataset to compare its performance with the test results. Comparing training and test performance helps us identify potential signs of overfitting or underfitting. Overfitting may occur when a model performs substantially better on the training data than on the test data, suggesting that it has learned patterns specific to the training observations that do not generalize well. Conversely, similarly low performance across both datasets may indicate that the model is underfitting and failing to capture important patterns in the data.</p>
@@ -1402,8 +1402,8 @@ Actual      No Damage Damaged
 <div class="cell-output cell-output-stdout">
 <pre><code>           Predicted
 Actual      No Damage Damaged
-  No Damage     41791    1889
-  Damaged       11902   49963</code></pre>
+  No Damage     41555    1908
+  Damaged       11912   50170</code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate training accuracy</span></span>
 <span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a>train_accuracy <span class="ot">&lt;-</span> <span class="fu">mean</span>(train_predictions <span class="sc">==</span> train_actual)</span>
@@ -1418,15 +1418,15 @@ Actual      No Damage Damaged
 <span id="cb70-11"><a href="#cb70-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb70-12"><a href="#cb70-12" aria-hidden="true" tabindex="-1"></a>train_accuracy</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.8693354</code></pre>
+<pre><code>[1] 0.8690606</code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a>train_sensitivity</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.8076134</code></pre>
+<pre><code>[1] 0.8081247</code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb74"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a>train_specificity</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.9567537</code></pre>
+<pre><code>[1] 0.9561006</code></pre>
 </div>
 </div>
 <p>Finally, we compared the model’s performance across the training and test datasets using accuracy, sensitivity, and specificity. Presenting these metrics together allows us to evaluate both the model’s overall classification performance and its ability to identify each damage class.</p>
@@ -1474,18 +1474,18 @@ Actual      No Damage Damaged
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Accuracy</td>
-<td style="text-align: left;">86.93%</td>
-<td style="text-align: left;">87.04%</td>
+<td style="text-align: left;">86.91%</td>
+<td style="text-align: left;">87.18%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Sensitivity</td>
-<td style="text-align: left;">80.76%</td>
-<td style="text-align: left;">81.09%</td>
+<td style="text-align: left;">80.81%</td>
+<td style="text-align: left;">81.04%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Specificity</td>
-<td style="text-align: left;">95.68%</td>
-<td style="text-align: left;">95.72%</td>
+<td style="text-align: left;">95.61%</td>
+<td style="text-align: left;">95.83%</td>
 </tr>
 </tbody>
 </table>
