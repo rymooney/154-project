@@ -791,5 +791,6 @@ knitr::kable(
 ```
 # Semantic Embedding Extension
 
+
 # Interactive Visualization
 
