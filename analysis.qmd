@@ -837,14 +837,14 @@ embedding_info <- setNames(lapply(predictors, function(var) {
 
 }), predictors)
 ```
-If we use current embeddings to conduct SVM, the 3456 dimensions will drain up a lot of computation. Therefore, we perform a dimension reduction firts:
+If we use current embeddings to conduct SVM, the 3456 dimensions will drain up a lot of computation. Therefore, we perform a dimension reduction first:
 ```{r}
 # Calculate and store SVD projection directions
 embedding_info <- lapply(embedding_info, function(info) {
 
   E <- scale(info$embeddings,
              center = info$center,
-             scale = info$scale)
+             scale = FALSE)
 
   s <- svd(E)
   keep <- s$d > max(s$d) * 1e-8
@@ -860,7 +860,7 @@ x_train_reduced <- do.call(cbind, lapply(predictors, function(var) {
 
   E <- scale(info$embeddings,
              center = info$center,
-             scale = info$scale)
+             scale = FALSE)
 
   scores <- E %*% info$rotation
 
@@ -934,8 +934,8 @@ x_test_reduced <- do.call(cbind, lapply(predictors, function(var) {
     normalize_embeddings = TRUE
   ))
 
-  # Standardize using training parameters
-  E <- scale(E, center = info$center, scale = info$scale)
+  # Center using training means without standardization
+  E <- scale(E, center = info$center, scale = FALSE)
 
   # Project onto training SVD directions
   scores <- E %*% info$rotation
@@ -1067,6 +1067,171 @@ knitr::kable(
   model_performance_embed,
   col.names = c("Metric", "Training", "Test"),
   caption = "Training and Test Performance of the Semantic Embedding SVM"
+)
+```
+The lower predictive performance of the semantic embedding SVM suggests that linguistic similarity does not necessarily correspond to similarity in wildfire resilience. Although the pretrained language model captures contextual relationships between construction materials, these relationships may not align with their physical properties or empirical associations with structural damage. To ensure the soundness of the model itself is preserved, we also ran the version below with no dimensional reduction:
+```{r}
+# Construct full-dimensional training embedding matrix
+x_train_full <- do.call(cbind, lapply(predictors, function(var) {
+
+  info <- embedding_info[[var]]
+
+  values <- trimws(as.character(fire_train[[var]]))
+  values[is.na(values) | values == ""] <- "Unknown"
+
+  E <- scale(info$embeddings,
+             center = info$center,
+             scale = FALSE)
+
+  E[match(values, rownames(E)), , drop = FALSE]
+}))
+
+dim(x_train_full)
+```
+Training SVM using the same best cost from previous cv.
+```{r}
+best_cost_full <- best_cost
+
+svm_model_full <- LiblineaR(
+  data = x_train_full,
+  target = y_train,
+  type = 2,
+  cost = best_cost_full,
+  bias = 1
+)
+```
+Employing the svm version with no dimensional reduction
+```{r}
+x_test_full <- do.call(cbind, lapply(predictors, function(var) {
+
+  info <- embedding_info[[var]]
+
+  values <- trimws(as.character(fire_test[[var]]))
+  values[is.na(values) | values == ""] <- "Unknown"
+  categories <- unique(values)
+
+  descriptions <- paste(gsub("\\.", " ", var), categories)
+
+  E <- as.matrix(model$encode(
+    as.list(descriptions),
+    normalize_embeddings = TRUE
+  ))
+
+  E <- scale(E, center = info$center, scale = FALSE)
+
+  E[match(values, categories), , drop = FALSE]
+}))
+
+dim(x_test_full)
+```
+Training and test prediction
+```{r}
+# Predict test outcomes
+test_predictions_full <- predict(
+  svm_model_full, x_test_full
+)$predictions
+
+# Convert predictions back to labels
+test_predictions_full <- factor(
+  test_predictions_full,
+  levels = c(1, 2),
+  labels = c("No Damage", "Damaged")
+)
+
+# Confusion matrix
+test_table_full <- table(
+  Actual = test_actual,
+  Predicted = test_predictions_full
+)
+
+test_table_full
+
+# Calculate performance metrics
+test_accuracy_full <- mean(test_predictions_full == test_actual)
+
+test_sensitivity_full <- test_table_full["Damaged", "Damaged"] /
+  sum(test_table_full["Damaged", ])
+
+test_specificity_full <- test_table_full["No Damage", "No Damage"] /
+  sum(test_table_full["No Damage", ])
+
+test_accuracy_full
+test_sensitivity_full
+test_specificity_full
+
+# Predict training outcomes
+train_predictions_full <- predict(
+  svm_model_full, x_train_full
+)$predictions
+
+# Convert predictions back to labels
+train_predictions_full <- factor(
+  train_predictions_full,
+  levels = c(1, 2),
+  labels = c("No Damage", "Damaged")
+)
+
+# Confusion matrix
+train_table_full <- table(
+  Actual = train_actual,
+  Predicted = train_predictions_full
+)
+
+train_table_full
+
+# Calculate performance metrics
+train_accuracy_full <- mean(train_predictions_full == train_actual)
+
+train_sensitivity_full <- train_table_full["Damaged", "Damaged"] /
+  sum(train_table_full["Damaged", ])
+
+train_specificity_full <- train_table_full["No Damage", "No Damage"] /
+  sum(train_table_full["No Damage", ])
+
+train_accuracy_full
+train_sensitivity_full
+train_specificity_full
+```
+
+Comparison across all SVMs:
+```{r}
+comparison_all <- data.frame(
+  Metric = c("Accuracy", "Sensitivity", "Specificity"),
+
+  Traditional = c(
+    test_accuracy,
+    test_sensitivity,
+    test_specificity
+  ),
+
+  Semantic_Reduced = c(
+    test_accuracy_embed,
+    test_sensitivity_embed,
+    test_specificity_embed
+  ),
+
+  Semantic_Full = c(
+    test_accuracy_full,
+    test_sensitivity_full,
+    test_specificity_full
+  )
+)
+
+# Format percentages
+comparison_all[-1] <- lapply(
+  comparison_all[-1],
+  function(x) sprintf("%.2f%%", x * 100)
+)
+
+knitr::kable(
+  comparison_all,
+  col.names = c(
+    "Metric",
+    "Traditional SVM",
+    "Reduced Semantic SVM",
+    "Full Semantic SVM"
+  ),
+  caption = "Test Performance Comparison of Three SVM Models"
 )
 ```
 # Interactive Visualization
