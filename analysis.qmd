@@ -791,6 +791,283 @@ knitr::kable(
 ```
 # Semantic Embedding Extension
 
+The current two methods, SVM and random forest, treat categorical variables as encoded dummy variables. This encoding transforms each category within a categorical predictor into a separate binary feature. While this approach enables algorithms to process categorical data numerically, it fails to capture the intrinsic semantic relationships between categories. Metal and concrete share noncombustible properties that are relevant to wildfire resilience, yet full one-hot encoding treats them as equally dissimilar as metal and wood.
 
+Therefore, we decided to employ semantic embedding, which offers an alternative by representing categorical values as numerical vectors that capture meaningful relationships learned by a pre-trained language model. This approach may provide a more compact and informative representation of structural characteristics.
+
+The below extension investigates whether incorporating machine-learned semantic knowledge into traditional classification algorithms can improve predictive performance and better capture relationships relevant to residential wildfire resilience.
+
+We decided to incorporate a pretrained language model to transform each categorical predictor into a 384-dimensional semantic vector. The resulting vectors are concatenated with standardized quantitative predictors to form a single numerical representation of each observation. For p categorical predictors and q quantitative predictors, the SVM operates in a 384p+q dimensional space. However, the downside of this approach is the increase in dimensionality, which will be explored later in the limitation discussion. 
+
+```{r}
+library(reticulate)
+py_require("sentence-transformers")
+# Access the existing pretrained model
+model <- import("sentence_transformers")$SentenceTransformer(
+  "all-MiniLM-L6-v2",
+  device = "cpu")
+```
+Creating the semantic model: 
+```{r}
+# Embed each categorical predictor
+embedding_info <- setNames(lapply(predictors, function(var) {
+
+  values <- trimws(as.character(fire_train[[var]]))
+  values[is.na(values) | values == ""] <- "Unknown"
+  categories <- unique(values)
+
+  # Generate embeddings for unique categories
+  descriptions <- paste(gsub("\\.", " ", var), categories)
+
+  embeddings <- as.matrix(model$encode(
+    as.list(descriptions),
+    normalize_embeddings = TRUE
+  ))
+
+  rownames(embeddings) <- categories
+  colnames(embeddings) <- paste0(var, "_Emb_", 1:384)
+
+  # Calculate training standardization parameters
+  block <- embeddings[values, , drop = FALSE]
+  mu <- colMeans(block)
+  sigma <- apply(block, 2, sd)
+  sigma[sigma < 1e-8 | !is.finite(sigma)] <- 1
+
+  list(embeddings = embeddings, center = mu, scale = sigma)
+
+}), predictors)
+```
+If we use current embeddings to conduct SVM, the 3456 dimensions will drain up a lot of computation. Therefore, we perform a dimension reduction firts:
+```{r}
+# Calculate and store SVD projection directions
+embedding_info <- lapply(embedding_info, function(info) {
+
+  E <- scale(info$embeddings,
+             center = info$center,
+             scale = info$scale)
+
+  s <- svd(E)
+  keep <- s$d > max(s$d) * 1e-8
+
+  info$rotation <- s$v[, keep, drop = FALSE]
+  info
+})
+
+# Construct reduced numerical training matrix
+x_train_reduced <- do.call(cbind, lapply(predictors, function(var) {
+
+  info <- embedding_info[[var]]
+
+  E <- scale(info$embeddings,
+             center = info$center,
+             scale = info$scale)
+
+  scores <- E %*% info$rotation
+
+  values <- trimws(as.character(fire_train[[var]]))
+  values[is.na(values) | values == ""] <- "Unknown"
+
+  scores[match(values, rownames(E)), , drop = FALSE]
+}))
+
+dim(x_train_reduced)
+```
+Training SVM (using cross validation to tune parameters - only used 3 to save computational time):
+```{r}
+library(LiblineaR)
+
+cost_values <- 10^seq(-4, 2)
+
+cv_accuracy <- sapply(cost_values, function(c) {
+
+  message("Testing cost = ", c)
+  set.seed(123)
+
+  LiblineaR(
+    data = x_train_reduced,
+    target = y_train,
+    type = 2,
+    cost = c,
+    bias = 1,
+    cross = 5,
+    verbose = FALSE
+  )
+})
+
+cv_results <- data.frame(
+  Cost = cost_values,
+  Accuracy = cv_accuracy
+)
+
+cv_results
+
+best_cost <- cost_values[which.max(cv_accuracy)]
+best_cost
+```
+
+```{r}
+svm_model_embed <- LiblineaR(
+  data = x_train_reduced,
+  target = y_train,
+  type = 2,
+  cost = best_cost,
+  bias = 1
+)
+```
+
+Next, we evaluated the model on the test data set to compare its performance with the standard SVM performance. First, we transform the test data set.
+```{r}
+# Construct reduced numerical test matrix
+x_test_reduced <- do.call(cbind, lapply(predictors, function(var) {
+
+  info <- embedding_info[[var]]
+
+  values <- trimws(as.character(fire_test[[var]]))
+  values[is.na(values) | values == ""] <- "Unknown"
+  categories <- unique(values)
+
+  # Generate semantic embeddings
+  descriptions <- paste(gsub("\\.", " ", var), categories)
+
+  E <- as.matrix(model$encode(
+    as.list(descriptions),
+    normalize_embeddings = TRUE
+  ))
+
+  # Standardize using training parameters
+  E <- scale(E, center = info$center, scale = info$scale)
+
+  # Project onto training SVD directions
+  scores <- E %*% info$rotation
+
+  scores[match(values, categories), , drop = FALSE]
+}))
+
+dim(x_test_reduced)
+ncol(x_train_reduced) == ncol(x_test_reduced)
+```
+Test accuracy evaluation
+```{r}
+# Predict test outcomes
+test_predictions_embed <- predict(
+  svm_model_embed, x_test_reduced
+)$predictions
+
+# Convert predictions back to labels
+test_predictions_embed <- factor(
+  test_predictions_embed,
+  levels = c(1, 2),
+  labels = c("No Damage", "Damaged")
+)
+
+# Ensure actual outcomes have matching factor levels
+test_actual <- factor(
+  fire_test$binary_damage,
+  levels = c("No Damage", "Damaged")
+)
+
+# Confusion matrix
+test_table_embed <- table(
+  Actual = test_actual,
+  Predicted = test_predictions_embed
+)
+
+test_table_embed
+
+# Calculate test accuracy
+test_accuracy_embed <- mean(
+  test_predictions_embed == test_actual
+)
+
+# Calculate test sensitivity
+test_sensitivity_embed <- test_table_embed["Damaged", "Damaged"] /
+  sum(test_table_embed["Damaged", ])
+
+# Calculate test specificity
+test_specificity_embed <- test_table_embed["No Damage", "No Damage"] /
+  sum(test_table_embed["No Damage", ])
+
+test_accuracy_embed
+test_sensitivity_embed
+test_specificity_embed
+```
+Training data set performance:
+```{r}
+# Predict training outcomes
+train_predictions_embed <- predict(
+  svm_model_embed, x_train_reduced
+)$predictions
+
+# Convert predictions back to labels
+train_predictions_embed <- factor(
+  train_predictions_embed,
+  levels = c(1, 2),
+  labels = c("No Damage", "Damaged")
+)
+
+# Ensure actual outcomes have matching factor levels
+train_actual <- factor(
+  fire_train$binary_damage,
+  levels = c("No Damage", "Damaged")
+)
+
+# Confusion matrix
+train_table_embed <- table(
+  Actual = train_actual,
+  Predicted = train_predictions_embed
+)
+
+train_table_embed
+
+# Calculate training accuracy
+train_accuracy_embed <- mean(
+  train_predictions_embed == train_actual
+)
+
+# Calculate training sensitivity
+train_sensitivity_embed <- train_table_embed["Damaged", "Damaged"] /
+  sum(train_table_embed["Damaged", ])
+
+# Calculate training specificity
+train_specificity_embed <- train_table_embed["No Damage", "No Damage"] /
+  sum(train_table_embed["No Damage", ])
+
+train_accuracy_embed
+train_sensitivity_embed
+train_specificity_embed
+```
+Train vs Test comparison:
+```{r}
+# Create model performance comparison table
+model_performance_embed <- data.frame(
+  Metric = c("Accuracy", "Sensitivity", "Specificity"),
+  Training = c(
+    train_accuracy_embed,
+    train_sensitivity_embed,
+    train_specificity_embed
+  ),
+  Test = c(
+    test_accuracy_embed,
+    test_sensitivity_embed,
+    test_specificity_embed
+  )
+)
+
+# Format percentages
+model_performance_embed$Training <- sprintf(
+  "%.2f%%", model_performance_embed$Training * 100
+)
+
+model_performance_embed$Test <- sprintf(
+  "%.2f%%", model_performance_embed$Test * 100
+)
+
+# Display comparison table
+knitr::kable(
+  model_performance_embed,
+  col.names = c("Metric", "Training", "Test"),
+  caption = "Training and Test Performance of the Semantic Embedding SVM"
+)
+```
 # Interactive Visualization
 
