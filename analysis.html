@@ -839,8 +839,8 @@ Distance...Residence.to.Utility.Misc.Structure..gt..120.SQFT
 <div class="cell-output cell-output-stdout">
 <pre><code>           Predicted
 Actual      No Damage Damaged
-  No Damage     10374     471
-  Damaged        3013   12528</code></pre>
+  No Damage     10347     480
+  Damaged        2976   12583</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate test accuracy</span></span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>test_accuracy <span class="ot">&lt;-</span> <span class="fu">mean</span>(test_predictions <span class="sc">==</span> test_actual)</span>
@@ -855,15 +855,15 @@ Actual      No Damage Damaged
 <span id="cb37-11"><a href="#cb37-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb37-12"><a href="#cb37-12" aria-hidden="true" tabindex="-1"></a>test_accuracy</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.8679603</code></pre>
+<pre><code>[1] 0.8690215</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>test_sensitivity</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.8061257</code></pre>
+<pre><code>[1] 0.8087281</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>test_specificity</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.9565698</code></pre>
+<pre><code>[1] 0.9556664</code></pre>
 </div>
 </div>
 <p>Next, we evaluated the model on the training dataset to compare its performance with the test results. Comparing training and test performance helps us identify potential signs of overfitting or underfitting. Overfitting may occur when a model performs substantially better on the training data than on the test data, suggesting that it has learned patterns specific to the training observations that do not generalize well. Conversely, similarly low performance across both datasets may indicate that the model is underfitting and failing to capture important patterns in the data.</p>
@@ -894,8 +894,8 @@ Actual      No Damage Damaged
 <div class="cell-output cell-output-stdout">
 <pre><code>           Predicted
 Actual      No Damage Damaged
-  No Damage     41744    1825
-  Damaged       11854   50122</code></pre>
+  No Damage     41704    1883
+  Damaged       11899   50059</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate training accuracy</span></span>
 <span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>train_accuracy <span class="ot">&lt;-</span> <span class="fu">mean</span>(train_predictions <span class="sc">==</span> train_actual)</span>
@@ -910,15 +910,15 @@ Actual      No Damage Damaged
 <span id="cb45-11"><a href="#cb45-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-12"><a href="#cb45-12" aria-hidden="true" tabindex="-1"></a>train_accuracy</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.8703965</code></pre>
+<pre><code>[1] 0.8694206</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>train_sensitivity</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.8087324</code></pre>
+<pre><code>[1] 0.8079505</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>train_specificity</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.9581124</code></pre>
+<pre><code>[1] 0.956799</code></pre>
 </div>
 </div>
 <p>Finally, we compared the model’s performance across the training and test datasets using accuracy, sensitivity, and specificity. Presenting these metrics together allows us to evaluate both the model’s overall classification performance and its ability to identify each damage class.</p>
@@ -966,18 +966,18 @@ Actual      No Damage Damaged
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Accuracy</td>
-<td style="text-align: left;">87.04%</td>
-<td style="text-align: left;">86.80%</td>
+<td style="text-align: left;">86.94%</td>
+<td style="text-align: left;">86.90%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Sensitivity</td>
+<td style="text-align: left;">80.80%</td>
 <td style="text-align: left;">80.87%</td>
-<td style="text-align: left;">80.61%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Specificity</td>
-<td style="text-align: left;">95.81%</td>
-<td style="text-align: left;">95.66%</td>
+<td style="text-align: left;">95.68%</td>
+<td style="text-align: left;">95.57%</td>
 </tr>
 </tbody>
 </table>
@@ -1094,11 +1094,11 @@ Call:
                      Number of trees: 500
 No. of variables tried at each split: 3
 
-        OOB estimate of  error rate: 13.53%
+        OOB estimate of  error rate: 13.58%
 Confusion matrix:
           No Damage Damaged class.error
-No Damage     40903    2666   0.0611903
-Damaged       11610   50366   0.1873306</code></pre>
+No Damage     40907    2680  0.06148622
+Damaged       11655   50303  0.18811130</code></pre>
 </div>
 </div>
 <p>Test performance:</p>
@@ -1119,8 +1119,8 @@ Damaged       11610   50366   0.1873306</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code>           Predicted
 Actual      No Damage Damaged
-  No Damage     10129     716
-  Damaged        2949   12592</code></pre>
+  No Damage     10148     679
+  Damaged        2942   12617</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Test accuracy</span></span>
 <span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>rf_test_accuracy <span class="ot">&lt;-</span> <span class="fu">mean</span>(</span>
@@ -1137,15 +1137,15 @@ Actual      No Damage Damaged
 <span id="cb62-13"><a href="#cb62-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb62-14"><a href="#cb62-14" aria-hidden="true" tabindex="-1"></a>rf_test_accuracy</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.8611006</code></pre>
+<pre><code>[1] 0.8627681</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>rf_test_sensitivity</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.8102439</code></pre>
+<pre><code>[1] 0.8109133</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>rf_test_specificity</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.9339788</code></pre>
+<pre><code>[1] 0.9372864</code></pre>
 </div>
 </div>
 <p>Training performance:</p>
@@ -1166,8 +1166,8 @@ Actual      No Damage Damaged
 <div class="cell-output cell-output-stdout">
 <pre><code>           Predicted
 Actual      No Damage Damaged
-  No Damage     41572    1997
-  Damaged       10786   51190</code></pre>
+  No Damage     41652    1935
+  Damaged       10885   51073</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Training accuracy</span></span>
 <span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a>rf_train_accuracy <span class="ot">&lt;-</span> <span class="fu">mean</span>(</span>
@@ -1184,15 +1184,15 @@ Actual      No Damage Damaged
 <span id="cb70-13"><a href="#cb70-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb70-14"><a href="#cb70-14" aria-hidden="true" tabindex="-1"></a>rf_train_accuracy</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.8788858</code></pre>
+<pre><code>[1] 0.8785352</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a>rf_train_sensitivity</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.8259649</code></pre>
+<pre><code>[1] 0.8243165</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a>rf_train_specificity</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.9541647</code></pre>
+<pre><code>[1] 0.955606</code></pre>
 </div>
 </div>
 <p>Train vs Test Performance</p>
@@ -1237,18 +1237,18 @@ Actual      No Damage Damaged
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Accuracy</td>
-<td style="text-align: left;">87.89%</td>
-<td style="text-align: left;">86.11%</td>
+<td style="text-align: left;">87.85%</td>
+<td style="text-align: left;">86.28%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Sensitivity</td>
-<td style="text-align: left;">82.60%</td>
-<td style="text-align: left;">81.02%</td>
+<td style="text-align: left;">82.43%</td>
+<td style="text-align: left;">81.09%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Specificity</td>
-<td style="text-align: left;">95.42%</td>
-<td style="text-align: left;">93.40%</td>
+<td style="text-align: left;">95.56%</td>
+<td style="text-align: left;">93.73%</td>
 </tr>
 </tbody>
 </table>
@@ -1259,42 +1259,44 @@ Actual      No Damage Damaged
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Variable importance</span></span>
 <span id="cb77-2"><a href="#cb77-2" aria-hidden="true" tabindex="-1"></a><span class="fu">importance</span>(rf_model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>                                             No Damage   Damaged
-Structure.Category                            65.17771  30.55389
-X..Roof.Construction                         185.20451 -73.47663
-X..Eaves                                     302.57008  -1.34931
-X..Exterior.Siding                           335.41348  59.58556
-X..Window.Pane                               106.67878 -76.66857
-X..Deck.Porch.On.Grade                        85.49853 -58.08557
-X..Deck.Porch.Elevated                        57.33374 -39.14032
-X..Patio.Cover.Carport.Attached.to.Structure  93.35821 -78.20596
-X..Fence.Attached.to.Structure               136.94473 -98.37355
+<pre><code>                                             No Damage    Damaged
+Structure.Category                            75.32283  23.220691
+X..Roof.Construction                         186.51873 -62.414420
+X..Eaves                                     270.63461  -1.518852
+X..Exterior.Siding                           290.05174  61.531039
+X..Window.Pane                               107.59340 -81.081322
+X..Deck.Porch.On.Grade                        81.83446 -61.956734
+X..Deck.Porch.Elevated                        61.91628 -41.016722
+X..Patio.Cover.Carport.Attached.to.Structure  99.27587 -82.212213
+X..Fence.Attached.to.Structure               125.09368 -94.447837
                                              MeanDecreaseAccuracy
-Structure.Category                                      127.87569
-X..Roof.Construction                                    187.44978
-X..Eaves                                                382.85071
-X..Exterior.Siding                                      481.86143
-X..Window.Pane                                          112.36476
-X..Deck.Porch.On.Grade                                   88.87599
-X..Deck.Porch.Elevated                                   59.64189
-X..Patio.Cover.Carport.Attached.to.Structure             93.19949
-X..Fence.Attached.to.Structure                          137.81608
+Structure.Category                                      129.02186
+X..Roof.Construction                                    195.97474
+X..Eaves                                                328.47381
+X..Exterior.Siding                                      406.65585
+X..Window.Pane                                          112.51668
+X..Deck.Porch.On.Grade                                   83.58050
+X..Deck.Porch.Elevated                                   64.88451
+X..Patio.Cover.Carport.Attached.to.Structure             97.83435
+X..Fence.Attached.to.Structure                          124.11866
                                              MeanDecreaseGini
-Structure.Category                                   756.8779
-X..Roof.Construction                                3821.3467
-X..Eaves                                            7318.7031
-X..Exterior.Siding                                 14232.7159
-X..Window.Pane                                      1761.3941
-X..Deck.Porch.On.Grade                              1299.3025
-X..Deck.Porch.Elevated                              1071.3602
-X..Patio.Cover.Carport.Attached.to.Structure        1282.2356
-X..Fence.Attached.to.Structure                      1489.0352</code></pre>
+Structure.Category                                    727.869
+X..Roof.Construction                                 4121.922
+X..Eaves                                             7163.755
+X..Exterior.Siding                                  14075.319
+X..Window.Pane                                       1825.084
+X..Deck.Porch.On.Grade                               1255.771
+X..Deck.Porch.Elevated                               1078.094
+X..Patio.Cover.Carport.Attached.to.Structure         1255.409
+X..Fence.Attached.to.Structure                       1455.633</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot variable importance</span></span>
 <span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a><span class="fu">varImpPlot</span>(</span>
 <span id="cb79-3"><a href="#cb79-3" aria-hidden="true" tabindex="-1"></a>  rf_model,</span>
-<span id="cb79-4"><a href="#cb79-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">main =</span> <span class="st">"Random Forest Variable Importance"</span></span>
-<span id="cb79-5"><a href="#cb79-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb79-4"><a href="#cb79-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="dv">2</span>,</span>
+<span id="cb79-5"><a href="#cb79-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">main =</span> <span class="st">"Random Forest Variable Importance"</span>,</span>
+<span id="cb79-6"><a href="#cb79-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">n.var =</span> <span class="dv">9</span></span>
+<span id="cb79-7"><a href="#cb79-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -1303,6 +1305,11 @@ X..Fence.Attached.to.Structure                      1489.0352</code></pre>
 </div>
 </div>
 </div>
+<p>The Random Forest achieved a test accuracy of 86.11%, sensitivity of 81.02%, and specificity of 93.40%. These results indicate that the model correctly classified approximately 86% of properties in the test dataset. It was more effective at identifying damaged properties than the linear SVM, with a slightly higher sensitivity (81.02% compared to 80.61%). However, its specificity was lower (93.40% compared to 95.66%), meaning that it was more likely to incorrectly classify undamaged properties as damaged. Overall, the Random Forest demonstrated relatively balanced performance across the two damage categories, although it performed slightly worse in terms of overall accuracy than the linear SVM.</p>
+<p>The difference between training and test performance was relatively small. Training accuracy was 87.89%, compared to 86.11% on the test dataset. Similarly, training sensitivity and specificity were 82.60% and 95.42%, respectively, compared to 81.02% and 93.40% on the test dataset. These modest differences suggest that the Random Forest did not substantially overfit the training data and was able to generalize reasonably well to unseen observations.</p>
+<p>The variable importance analysis provides additional insight into which structural characteristics contributed most to the Random Forest’s predictions. Exterior siding had the highest importance, followed by eaves and roof construction, based on mean decrease in accuracy. This suggests that these characteristics provided the most useful information for distinguishing between damaged and undamaged properties. In contrast, elevated decks and porches had the lowest variable importance, indicating that they contributed relatively little to the model’s predictive performance. However, variable importance measures reflect predictive usefulness rather than causal effects; these results do not establish that changing a particular structural characteristic would necessarily reduce wildfire damage.</p>
+<p>When comparing the Random Forest with the linear SVM, the SVM achieved slightly higher overall test accuracy (86.80% versus 86.11%) and higher specificity (95.66% versus 93.40%). The Random Forest achieved slightly higher sensitivity (81.02% versus 80.61%), making it marginally better at identifying properties that experienced damage. Thus, the models demonstrate a trade-off between identifying damaged properties and correctly recognizing undamaged properties. The SVM performed better overall, particularly in avoiding false positive predictions, while the Random Forest was better at detecting damaged structures.</p>
+<p>These findings suggest that allowing for nonlinear relationships and interactions through a Random Forest did not substantially improve predictive performance compared with the linear SVM. Although the Random Forest provides useful information about variable importance and potentially more complex relationships between structural characteristics, its predictive accuracy was slightly lower. Both models performed considerably better at identifying undamaged properties than damaged properties, highlighting the challenge of predicting wildfire damage using structural characteristics alone. This may reflect the influence of additional factors, such as fire intensity, wind conditions, surrounding vegetation, topography, and firefighting efforts, which are not captured by the nine structural predictors used in our models.</p>
 </section>
 <section id="semantic-embedding-extension" class="level1">
 <h1>Semantic Embedding Extension</h1>
@@ -1348,14 +1355,14 @@ X..Fence.Attached.to.Structure                      1489.0352</code></pre>
 <span id="cb81-26"><a href="#cb81-26" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb81-27"><a href="#cb81-27" aria-hidden="true" tabindex="-1"></a>}), predictors)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>If we use current embeddings to conduct SVM, the 3456 dimensions will drain up a lot of computation. Therefore, we perform a dimension reduction firts:</p>
+<p>If we use current embeddings to conduct SVM, the 3456 dimensions will drain up a lot of computation. Therefore, we perform a dimension reduction first:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb82"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate and store SVD projection directions</span></span>
 <span id="cb82-2"><a href="#cb82-2" aria-hidden="true" tabindex="-1"></a>embedding_info <span class="ot">&lt;-</span> <span class="fu">lapply</span>(embedding_info, <span class="cf">function</span>(info) {</span>
 <span id="cb82-3"><a href="#cb82-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb82-4"><a href="#cb82-4" aria-hidden="true" tabindex="-1"></a>  E <span class="ot">&lt;-</span> <span class="fu">scale</span>(info<span class="sc">$</span>embeddings,</span>
 <span id="cb82-5"><a href="#cb82-5" aria-hidden="true" tabindex="-1"></a>             <span class="at">center =</span> info<span class="sc">$</span>center,</span>
-<span id="cb82-6"><a href="#cb82-6" aria-hidden="true" tabindex="-1"></a>             <span class="at">scale =</span> info<span class="sc">$</span>scale)</span>
+<span id="cb82-6"><a href="#cb82-6" aria-hidden="true" tabindex="-1"></a>             <span class="at">scale =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb82-7"><a href="#cb82-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb82-8"><a href="#cb82-8" aria-hidden="true" tabindex="-1"></a>  s <span class="ot">&lt;-</span> <span class="fu">svd</span>(E)</span>
 <span id="cb82-9"><a href="#cb82-9" aria-hidden="true" tabindex="-1"></a>  keep <span class="ot">&lt;-</span> s<span class="sc">$</span>d <span class="sc">&gt;</span> <span class="fu">max</span>(s<span class="sc">$</span>d) <span class="sc">*</span> <span class="fl">1e-8</span></span>
@@ -1371,7 +1378,7 @@ X..Fence.Attached.to.Structure                      1489.0352</code></pre>
 <span id="cb82-19"><a href="#cb82-19" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb82-20"><a href="#cb82-20" aria-hidden="true" tabindex="-1"></a>  E <span class="ot">&lt;-</span> <span class="fu">scale</span>(info<span class="sc">$</span>embeddings,</span>
 <span id="cb82-21"><a href="#cb82-21" aria-hidden="true" tabindex="-1"></a>             <span class="at">center =</span> info<span class="sc">$</span>center,</span>
-<span id="cb82-22"><a href="#cb82-22" aria-hidden="true" tabindex="-1"></a>             <span class="at">scale =</span> info<span class="sc">$</span>scale)</span>
+<span id="cb82-22"><a href="#cb82-22" aria-hidden="true" tabindex="-1"></a>             <span class="at">scale =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb82-23"><a href="#cb82-23" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb82-24"><a href="#cb82-24" aria-hidden="true" tabindex="-1"></a>  scores <span class="ot">&lt;-</span> E <span class="sc">%*%</span> info<span class="sc">$</span>rotation</span>
 <span id="cb82-25"><a href="#cb82-25" aria-hidden="true" tabindex="-1"></a></span>
@@ -1383,7 +1390,7 @@ X..Fence.Attached.to.Structure                      1489.0352</code></pre>
 <span id="cb82-31"><a href="#cb82-31" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb82-32"><a href="#cb82-32" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(x_train_reduced)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 105545     50</code></pre>
+<pre><code>[1] 105545     52</code></pre>
 </div>
 </div>
 <p>Training SVM (using cross validation to tune parameters - only used 3 to save computational time):</p>
@@ -1436,18 +1443,18 @@ X..Fence.Attached.to.Structure                      1489.0352</code></pre>
 <span id="cb92-6"><a href="#cb92-6" aria-hidden="true" tabindex="-1"></a>cv_results</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   Cost  Accuracy
-1 1e-04 0.8485196
-2 1e-03 0.8498934
-3 1e-02 0.8500924
-4 1e-01 0.8501966
-5 1e+00 0.8502061
-6 1e+01 0.8502061
-7 1e+02 0.8502061</code></pre>
+1 1e-04 0.8178123
+2 1e-03 0.8437444
+3 1e-02 0.8485385
+4 1e-01 0.8497229
+5 1e+00 0.8499124
+6 1e+01 0.8502913
+7 1e+02 0.8503577</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb94"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb94-1"><a href="#cb94-1" aria-hidden="true" tabindex="-1"></a>best_cost <span class="ot">&lt;-</span> cost_values[<span class="fu">which.max</span>(cv_accuracy)]</span>
 <span id="cb94-2"><a href="#cb94-2" aria-hidden="true" tabindex="-1"></a>best_cost</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 1</code></pre>
+<pre><code>[1] 100</code></pre>
 </div>
 </div>
 <div class="cell">
@@ -1478,8 +1485,8 @@ X..Fence.Attached.to.Structure                      1489.0352</code></pre>
 <span id="cb97-15"><a href="#cb97-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">normalize_embeddings =</span> <span class="cn">TRUE</span></span>
 <span id="cb97-16"><a href="#cb97-16" aria-hidden="true" tabindex="-1"></a>  ))</span>
 <span id="cb97-17"><a href="#cb97-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb97-18"><a href="#cb97-18" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Standardize using training parameters</span></span>
-<span id="cb97-19"><a href="#cb97-19" aria-hidden="true" tabindex="-1"></a>  E <span class="ot">&lt;-</span> <span class="fu">scale</span>(E, <span class="at">center =</span> info<span class="sc">$</span>center, <span class="at">scale =</span> info<span class="sc">$</span>scale)</span>
+<span id="cb97-18"><a href="#cb97-18" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Center using training means without standardization</span></span>
+<span id="cb97-19"><a href="#cb97-19" aria-hidden="true" tabindex="-1"></a>  E <span class="ot">&lt;-</span> <span class="fu">scale</span>(E, <span class="at">center =</span> info<span class="sc">$</span>center, <span class="at">scale =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb97-20"><a href="#cb97-20" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb97-21"><a href="#cb97-21" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Project onto training SVD directions</span></span>
 <span id="cb97-22"><a href="#cb97-22" aria-hidden="true" tabindex="-1"></a>  scores <span class="ot">&lt;-</span> E <span class="sc">%*%</span> info<span class="sc">$</span>rotation</span>
@@ -1489,7 +1496,7 @@ X..Fence.Attached.to.Structure                      1489.0352</code></pre>
 <span id="cb97-26"><a href="#cb97-26" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb97-27"><a href="#cb97-27" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(x_test_reduced)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 26386    50</code></pre>
+<pre><code>[1] 26386    52</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb99"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb99-1"><a href="#cb99-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ncol</span>(x_train_reduced) <span class="sc">==</span> <span class="fu">ncol</span>(x_test_reduced)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1526,8 +1533,8 @@ X..Fence.Attached.to.Structure                      1489.0352</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code>           Predicted
 Actual      No Damage Damaged
-  No Damage     10403     442
-  Damaged        3548   11993</code></pre>
+  No Damage     10379     448
+  Damaged        3530   12029</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb103"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb103-1"><a href="#cb103-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate test accuracy</span></span>
 <span id="cb103-2"><a href="#cb103-2" aria-hidden="true" tabindex="-1"></a>test_accuracy_embed <span class="ot">&lt;-</span> <span class="fu">mean</span>(</span>
@@ -1544,15 +1551,15 @@ Actual      No Damage Damaged
 <span id="cb103-13"><a href="#cb103-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb103-14"><a href="#cb103-14" aria-hidden="true" tabindex="-1"></a>test_accuracy_embed</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.8487834</code></pre>
+<pre><code>[1] 0.8492382</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb105"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb105-1"><a href="#cb105-1" aria-hidden="true" tabindex="-1"></a>test_sensitivity_embed</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.7717007</code></pre>
+<pre><code>[1] 0.7731217</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb107"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb107-1"><a href="#cb107-1" aria-hidden="true" tabindex="-1"></a>test_specificity_embed</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.9592439</code></pre>
+<pre><code>[1] 0.958622</code></pre>
 </div>
 </div>
 <p>Training data set performance:</p>
@@ -1585,8 +1592,8 @@ Actual      No Damage Damaged
 <div class="cell-output cell-output-stdout">
 <pre><code>           Predicted
 Actual      No Damage Damaged
-  No Damage     41828    1741
-  Damaged       14035   47941</code></pre>
+  No Damage     41826    1761
+  Damaged       14050   47908</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb111"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb111-1"><a href="#cb111-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate training accuracy</span></span>
 <span id="cb111-2"><a href="#cb111-2" aria-hidden="true" tabindex="-1"></a>train_accuracy_embed <span class="ot">&lt;-</span> <span class="fu">mean</span>(</span>
@@ -1603,15 +1610,15 @@ Actual      No Damage Damaged
 <span id="cb111-13"><a href="#cb111-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb111-14"><a href="#cb111-14" aria-hidden="true" tabindex="-1"></a>train_accuracy_embed</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.8505282</code></pre>
+<pre><code>[1] 0.8501966</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb113"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb113-1"><a href="#cb113-1" aria-hidden="true" tabindex="-1"></a>train_sensitivity_embed</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.7735414</code></pre>
+<pre><code>[1] 0.7732335</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb115"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb115-1"><a href="#cb115-1" aria-hidden="true" tabindex="-1"></a>train_specificity_embed</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.9600404</code></pre>
+<pre><code>[1] 0.959598</code></pre>
 </div>
 </div>
 <p>Train vs Test comparison:</p>
@@ -1659,26 +1666,298 @@ Actual      No Damage Damaged
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Accuracy</td>
-<td style="text-align: left;">85.05%</td>
-<td style="text-align: left;">84.88%</td>
+<td style="text-align: left;">85.02%</td>
+<td style="text-align: left;">84.92%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Sensitivity</td>
-<td style="text-align: left;">77.35%</td>
-<td style="text-align: left;">77.17%</td>
+<td style="text-align: left;">77.32%</td>
+<td style="text-align: left;">77.31%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Specificity</td>
-<td style="text-align: left;">96.00%</td>
-<td style="text-align: left;">95.92%</td>
+<td style="text-align: left;">95.96%</td>
+<td style="text-align: left;">95.86%</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
+<p>The lower predictive performance of the semantic embedding SVM suggests that linguistic similarity does not necessarily correspond to similarity in wildfire resilience. Although the pretrained language model captures contextual relationships between construction materials, these relationships may not align with their physical properties or empirical associations with structural damage. To ensure the soundness of the model itself is preserved, we also ran the version below with no dimensional reduction:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb118"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb118-1"><a href="#cb118-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Construct full-dimensional training embedding matrix</span></span>
+<span id="cb118-2"><a href="#cb118-2" aria-hidden="true" tabindex="-1"></a>x_train_full <span class="ot">&lt;-</span> <span class="fu">do.call</span>(cbind, <span class="fu">lapply</span>(predictors, <span class="cf">function</span>(var) {</span>
+<span id="cb118-3"><a href="#cb118-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb118-4"><a href="#cb118-4" aria-hidden="true" tabindex="-1"></a>  info <span class="ot">&lt;-</span> embedding_info[[var]]</span>
+<span id="cb118-5"><a href="#cb118-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb118-6"><a href="#cb118-6" aria-hidden="true" tabindex="-1"></a>  values <span class="ot">&lt;-</span> <span class="fu">trimws</span>(<span class="fu">as.character</span>(fire_train[[var]]))</span>
+<span id="cb118-7"><a href="#cb118-7" aria-hidden="true" tabindex="-1"></a>  values[<span class="fu">is.na</span>(values) <span class="sc">|</span> values <span class="sc">==</span> <span class="st">""</span>] <span class="ot">&lt;-</span> <span class="st">"Unknown"</span></span>
+<span id="cb118-8"><a href="#cb118-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb118-9"><a href="#cb118-9" aria-hidden="true" tabindex="-1"></a>  E <span class="ot">&lt;-</span> <span class="fu">scale</span>(info<span class="sc">$</span>embeddings,</span>
+<span id="cb118-10"><a href="#cb118-10" aria-hidden="true" tabindex="-1"></a>             <span class="at">center =</span> info<span class="sc">$</span>center,</span>
+<span id="cb118-11"><a href="#cb118-11" aria-hidden="true" tabindex="-1"></a>             <span class="at">scale =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb118-12"><a href="#cb118-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb118-13"><a href="#cb118-13" aria-hidden="true" tabindex="-1"></a>  E[<span class="fu">match</span>(values, <span class="fu">rownames</span>(E)), , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb118-14"><a href="#cb118-14" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb118-15"><a href="#cb118-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb118-16"><a href="#cb118-16" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(x_train_full)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Training SVM using the same best cost from previous cv.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb119"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb119-1"><a href="#cb119-1" aria-hidden="true" tabindex="-1"></a>best_cost_full <span class="ot">&lt;-</span> best_cost</span>
+<span id="cb119-2"><a href="#cb119-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb119-3"><a href="#cb119-3" aria-hidden="true" tabindex="-1"></a>svm_model_full <span class="ot">&lt;-</span> <span class="fu">LiblineaR</span>(</span>
+<span id="cb119-4"><a href="#cb119-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> x_train_full,</span>
+<span id="cb119-5"><a href="#cb119-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">target =</span> y_train,</span>
+<span id="cb119-6"><a href="#cb119-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="dv">2</span>,</span>
+<span id="cb119-7"><a href="#cb119-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">cost =</span> best_cost_full,</span>
+<span id="cb119-8"><a href="#cb119-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">bias =</span> <span class="dv">1</span></span>
+<span id="cb119-9"><a href="#cb119-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Employing the svm version with no dimensional reduction</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb120"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb120-1"><a href="#cb120-1" aria-hidden="true" tabindex="-1"></a>x_test_full <span class="ot">&lt;-</span> <span class="fu">do.call</span>(cbind, <span class="fu">lapply</span>(predictors, <span class="cf">function</span>(var) {</span>
+<span id="cb120-2"><a href="#cb120-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb120-3"><a href="#cb120-3" aria-hidden="true" tabindex="-1"></a>  info <span class="ot">&lt;-</span> embedding_info[[var]]</span>
+<span id="cb120-4"><a href="#cb120-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb120-5"><a href="#cb120-5" aria-hidden="true" tabindex="-1"></a>  values <span class="ot">&lt;-</span> <span class="fu">trimws</span>(<span class="fu">as.character</span>(fire_test[[var]]))</span>
+<span id="cb120-6"><a href="#cb120-6" aria-hidden="true" tabindex="-1"></a>  values[<span class="fu">is.na</span>(values) <span class="sc">|</span> values <span class="sc">==</span> <span class="st">""</span>] <span class="ot">&lt;-</span> <span class="st">"Unknown"</span></span>
+<span id="cb120-7"><a href="#cb120-7" aria-hidden="true" tabindex="-1"></a>  categories <span class="ot">&lt;-</span> <span class="fu">unique</span>(values)</span>
+<span id="cb120-8"><a href="#cb120-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb120-9"><a href="#cb120-9" aria-hidden="true" tabindex="-1"></a>  descriptions <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="fu">gsub</span>(<span class="st">"</span><span class="sc">\\</span><span class="st">."</span>, <span class="st">" "</span>, var), categories)</span>
+<span id="cb120-10"><a href="#cb120-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb120-11"><a href="#cb120-11" aria-hidden="true" tabindex="-1"></a>  E <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(model<span class="sc">$</span><span class="fu">encode</span>(</span>
+<span id="cb120-12"><a href="#cb120-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">as.list</span>(descriptions),</span>
+<span id="cb120-13"><a href="#cb120-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">normalize_embeddings =</span> <span class="cn">TRUE</span></span>
+<span id="cb120-14"><a href="#cb120-14" aria-hidden="true" tabindex="-1"></a>  ))</span>
+<span id="cb120-15"><a href="#cb120-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb120-16"><a href="#cb120-16" aria-hidden="true" tabindex="-1"></a>  E <span class="ot">&lt;-</span> <span class="fu">scale</span>(E, <span class="at">center =</span> info<span class="sc">$</span>center, <span class="at">scale =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb120-17"><a href="#cb120-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb120-18"><a href="#cb120-18" aria-hidden="true" tabindex="-1"></a>  E[<span class="fu">match</span>(values, categories), , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb120-19"><a href="#cb120-19" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb120-20"><a href="#cb120-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb120-21"><a href="#cb120-21" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(x_test_full)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Training and test prediction</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb121"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb121-1"><a href="#cb121-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Predict test outcomes</span></span>
+<span id="cb121-2"><a href="#cb121-2" aria-hidden="true" tabindex="-1"></a>test_predictions_full <span class="ot">&lt;-</span> <span class="fu">predict</span>(</span>
+<span id="cb121-3"><a href="#cb121-3" aria-hidden="true" tabindex="-1"></a>  svm_model_full, x_test_full</span>
+<span id="cb121-4"><a href="#cb121-4" aria-hidden="true" tabindex="-1"></a>)<span class="sc">$</span>predictions</span>
+<span id="cb121-5"><a href="#cb121-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb121-6"><a href="#cb121-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Convert predictions back to labels</span></span>
+<span id="cb121-7"><a href="#cb121-7" aria-hidden="true" tabindex="-1"></a>test_predictions_full <span class="ot">&lt;-</span> <span class="fu">factor</span>(</span>
+<span id="cb121-8"><a href="#cb121-8" aria-hidden="true" tabindex="-1"></a>  test_predictions_full,</span>
+<span id="cb121-9"><a href="#cb121-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
+<span id="cb121-10"><a href="#cb121-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"No Damage"</span>, <span class="st">"Damaged"</span>)</span>
+<span id="cb121-11"><a href="#cb121-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb121-12"><a href="#cb121-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb121-13"><a href="#cb121-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Confusion matrix</span></span>
+<span id="cb121-14"><a href="#cb121-14" aria-hidden="true" tabindex="-1"></a>test_table_full <span class="ot">&lt;-</span> <span class="fu">table</span>(</span>
+<span id="cb121-15"><a href="#cb121-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">Actual =</span> test_actual,</span>
+<span id="cb121-16"><a href="#cb121-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">Predicted =</span> test_predictions_full</span>
+<span id="cb121-17"><a href="#cb121-17" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb121-18"><a href="#cb121-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb121-19"><a href="#cb121-19" aria-hidden="true" tabindex="-1"></a>test_table_full</span>
+<span id="cb121-20"><a href="#cb121-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb121-21"><a href="#cb121-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate performance metrics</span></span>
+<span id="cb121-22"><a href="#cb121-22" aria-hidden="true" tabindex="-1"></a>test_accuracy_full <span class="ot">&lt;-</span> <span class="fu">mean</span>(test_predictions_full <span class="sc">==</span> test_actual)</span>
+<span id="cb121-23"><a href="#cb121-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb121-24"><a href="#cb121-24" aria-hidden="true" tabindex="-1"></a>test_sensitivity_full <span class="ot">&lt;-</span> test_table_full[<span class="st">"Damaged"</span>, <span class="st">"Damaged"</span>] <span class="sc">/</span></span>
+<span id="cb121-25"><a href="#cb121-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sum</span>(test_table_full[<span class="st">"Damaged"</span>, ])</span>
+<span id="cb121-26"><a href="#cb121-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb121-27"><a href="#cb121-27" aria-hidden="true" tabindex="-1"></a>test_specificity_full <span class="ot">&lt;-</span> test_table_full[<span class="st">"No Damage"</span>, <span class="st">"No Damage"</span>] <span class="sc">/</span></span>
+<span id="cb121-28"><a href="#cb121-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sum</span>(test_table_full[<span class="st">"No Damage"</span>, ])</span>
+<span id="cb121-29"><a href="#cb121-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb121-30"><a href="#cb121-30" aria-hidden="true" tabindex="-1"></a>test_accuracy_full</span>
+<span id="cb121-31"><a href="#cb121-31" aria-hidden="true" tabindex="-1"></a>test_sensitivity_full</span>
+<span id="cb121-32"><a href="#cb121-32" aria-hidden="true" tabindex="-1"></a>test_specificity_full</span>
+<span id="cb121-33"><a href="#cb121-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb121-34"><a href="#cb121-34" aria-hidden="true" tabindex="-1"></a><span class="co"># Predict training outcomes</span></span>
+<span id="cb121-35"><a href="#cb121-35" aria-hidden="true" tabindex="-1"></a>train_predictions_full <span class="ot">&lt;-</span> <span class="fu">predict</span>(</span>
+<span id="cb121-36"><a href="#cb121-36" aria-hidden="true" tabindex="-1"></a>  svm_model_full, x_train_full</span>
+<span id="cb121-37"><a href="#cb121-37" aria-hidden="true" tabindex="-1"></a>)<span class="sc">$</span>predictions</span>
+<span id="cb121-38"><a href="#cb121-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb121-39"><a href="#cb121-39" aria-hidden="true" tabindex="-1"></a><span class="co"># Convert predictions back to labels</span></span>
+<span id="cb121-40"><a href="#cb121-40" aria-hidden="true" tabindex="-1"></a>train_predictions_full <span class="ot">&lt;-</span> <span class="fu">factor</span>(</span>
+<span id="cb121-41"><a href="#cb121-41" aria-hidden="true" tabindex="-1"></a>  train_predictions_full,</span>
+<span id="cb121-42"><a href="#cb121-42" aria-hidden="true" tabindex="-1"></a>  <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
+<span id="cb121-43"><a href="#cb121-43" aria-hidden="true" tabindex="-1"></a>  <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"No Damage"</span>, <span class="st">"Damaged"</span>)</span>
+<span id="cb121-44"><a href="#cb121-44" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb121-45"><a href="#cb121-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb121-46"><a href="#cb121-46" aria-hidden="true" tabindex="-1"></a><span class="co"># Confusion matrix</span></span>
+<span id="cb121-47"><a href="#cb121-47" aria-hidden="true" tabindex="-1"></a>train_table_full <span class="ot">&lt;-</span> <span class="fu">table</span>(</span>
+<span id="cb121-48"><a href="#cb121-48" aria-hidden="true" tabindex="-1"></a>  <span class="at">Actual =</span> train_actual,</span>
+<span id="cb121-49"><a href="#cb121-49" aria-hidden="true" tabindex="-1"></a>  <span class="at">Predicted =</span> train_predictions_full</span>
+<span id="cb121-50"><a href="#cb121-50" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb121-51"><a href="#cb121-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb121-52"><a href="#cb121-52" aria-hidden="true" tabindex="-1"></a>train_table_full</span>
+<span id="cb121-53"><a href="#cb121-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb121-54"><a href="#cb121-54" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate performance metrics</span></span>
+<span id="cb121-55"><a href="#cb121-55" aria-hidden="true" tabindex="-1"></a>train_accuracy_full <span class="ot">&lt;-</span> <span class="fu">mean</span>(train_predictions_full <span class="sc">==</span> train_actual)</span>
+<span id="cb121-56"><a href="#cb121-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb121-57"><a href="#cb121-57" aria-hidden="true" tabindex="-1"></a>train_sensitivity_full <span class="ot">&lt;-</span> train_table_full[<span class="st">"Damaged"</span>, <span class="st">"Damaged"</span>] <span class="sc">/</span></span>
+<span id="cb121-58"><a href="#cb121-58" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sum</span>(train_table_full[<span class="st">"Damaged"</span>, ])</span>
+<span id="cb121-59"><a href="#cb121-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb121-60"><a href="#cb121-60" aria-hidden="true" tabindex="-1"></a>train_specificity_full <span class="ot">&lt;-</span> train_table_full[<span class="st">"No Damage"</span>, <span class="st">"No Damage"</span>] <span class="sc">/</span></span>
+<span id="cb121-61"><a href="#cb121-61" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sum</span>(train_table_full[<span class="st">"No Damage"</span>, ])</span>
+<span id="cb121-62"><a href="#cb121-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb121-63"><a href="#cb121-63" aria-hidden="true" tabindex="-1"></a>train_accuracy_full</span>
+<span id="cb121-64"><a href="#cb121-64" aria-hidden="true" tabindex="-1"></a>train_sensitivity_full</span>
+<span id="cb121-65"><a href="#cb121-65" aria-hidden="true" tabindex="-1"></a>train_specificity_full</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Comparison across all SVMs:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb122"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb122-1"><a href="#cb122-1" aria-hidden="true" tabindex="-1"></a>comparison_all <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb122-2"><a href="#cb122-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">Metric =</span> <span class="fu">c</span>(<span class="st">"Accuracy"</span>, <span class="st">"Sensitivity"</span>, <span class="st">"Specificity"</span>),</span>
+<span id="cb122-3"><a href="#cb122-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb122-4"><a href="#cb122-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Traditional =</span> <span class="fu">c</span>(</span>
+<span id="cb122-5"><a href="#cb122-5" aria-hidden="true" tabindex="-1"></a>    test_accuracy,</span>
+<span id="cb122-6"><a href="#cb122-6" aria-hidden="true" tabindex="-1"></a>    test_sensitivity,</span>
+<span id="cb122-7"><a href="#cb122-7" aria-hidden="true" tabindex="-1"></a>    test_specificity</span>
+<span id="cb122-8"><a href="#cb122-8" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb122-9"><a href="#cb122-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb122-10"><a href="#cb122-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">Semantic_Reduced =</span> <span class="fu">c</span>(</span>
+<span id="cb122-11"><a href="#cb122-11" aria-hidden="true" tabindex="-1"></a>    test_accuracy_embed,</span>
+<span id="cb122-12"><a href="#cb122-12" aria-hidden="true" tabindex="-1"></a>    test_sensitivity_embed,</span>
+<span id="cb122-13"><a href="#cb122-13" aria-hidden="true" tabindex="-1"></a>    test_specificity_embed</span>
+<span id="cb122-14"><a href="#cb122-14" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb122-15"><a href="#cb122-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb122-16"><a href="#cb122-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">Semantic_Full =</span> <span class="fu">c</span>(</span>
+<span id="cb122-17"><a href="#cb122-17" aria-hidden="true" tabindex="-1"></a>    test_accuracy_full,</span>
+<span id="cb122-18"><a href="#cb122-18" aria-hidden="true" tabindex="-1"></a>    test_sensitivity_full,</span>
+<span id="cb122-19"><a href="#cb122-19" aria-hidden="true" tabindex="-1"></a>    test_specificity_full</span>
+<span id="cb122-20"><a href="#cb122-20" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb122-21"><a href="#cb122-21" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb122-22"><a href="#cb122-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb122-23"><a href="#cb122-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Format percentages</span></span>
+<span id="cb122-24"><a href="#cb122-24" aria-hidden="true" tabindex="-1"></a>comparison_all[<span class="sc">-</span><span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="fu">lapply</span>(</span>
+<span id="cb122-25"><a href="#cb122-25" aria-hidden="true" tabindex="-1"></a>  comparison_all[<span class="sc">-</span><span class="dv">1</span>],</span>
+<span id="cb122-26"><a href="#cb122-26" aria-hidden="true" tabindex="-1"></a>  <span class="cf">function</span>(x) <span class="fu">sprintf</span>(<span class="st">"%.2f%%"</span>, x <span class="sc">*</span> <span class="dv">100</span>)</span>
+<span id="cb122-27"><a href="#cb122-27" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb122-28"><a href="#cb122-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb122-29"><a href="#cb122-29" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb122-30"><a href="#cb122-30" aria-hidden="true" tabindex="-1"></a>  comparison_all,</span>
+<span id="cb122-31"><a href="#cb122-31" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(</span>
+<span id="cb122-32"><a href="#cb122-32" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Metric"</span>,</span>
+<span id="cb122-33"><a href="#cb122-33" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Traditional SVM"</span>,</span>
+<span id="cb122-34"><a href="#cb122-34" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Reduced Semantic SVM"</span>,</span>
+<span id="cb122-35"><a href="#cb122-35" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Full Semantic SVM"</span></span>
+<span id="cb122-36"><a href="#cb122-36" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb122-37"><a href="#cb122-37" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">"Test Performance Comparison of Three SVM Models"</span></span>
+<span id="cb122-38"><a href="#cb122-38" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </section>
 <section id="interactive-visualization" class="level1">
 <h1>Interactive Visualization</h1>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb123"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb123-1"><a href="#cb123-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(leaflet)</span>
+<span id="cb123-2"><a href="#cb123-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(shiny)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb124"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb124-1"><a href="#cb124-1" aria-hidden="true" tabindex="-1"></a>fire_map <span class="ot">&lt;-</span> fire_data_new <span class="sc">|&gt;</span></span>
+<span id="cb124-2"><a href="#cb124-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(Latitude), <span class="sc">!</span><span class="fu">is.na</span>(Longitude))</span>
+<span id="cb124-3"><a href="#cb124-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb124-4"><a href="#cb124-4" aria-hidden="true" tabindex="-1"></a>pal <span class="ot">&lt;-</span> <span class="fu">colorFactor</span>(</span>
+<span id="cb124-5"><a href="#cb124-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette =</span> <span class="fu">c</span>(<span class="st">"red"</span>,<span class="st">"blue"</span>),</span>
+<span id="cb124-6"><a href="#cb124-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Damaged"</span>, <span class="st">"No Damage"</span>)</span>
+<span id="cb124-7"><a href="#cb124-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb124-8"><a href="#cb124-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb124-9"><a href="#cb124-9" aria-hidden="true" tabindex="-1"></a><span class="co">#user interface</span></span>
+<span id="cb124-10"><a href="#cb124-10" aria-hidden="true" tabindex="-1"></a>ui <span class="ot">&lt;-</span> <span class="fu">fluidPage</span>(</span>
+<span id="cb124-11"><a href="#cb124-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">titlePanel</span>(<span class="st">"California Fire Structure Damage"</span>),</span>
+<span id="cb124-12"><a href="#cb124-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sidebarLayout</span>(</span>
+<span id="cb124-13"><a href="#cb124-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sidebarPanel</span>(</span>
+<span id="cb124-14"><a href="#cb124-14" aria-hidden="true" tabindex="-1"></a>      <span class="fu">selectInput</span>(<span class="st">"roof"</span>, <span class="st">"Roof Construction"</span>,</span>
+<span id="cb124-15"><a href="#cb124-15" aria-hidden="true" tabindex="-1"></a>                  <span class="at">choices =</span> <span class="fu">c</span>(<span class="st">"All"</span>, <span class="fu">unique</span>(fire_map<span class="sc">$</span>X..Roof.Construction))),</span>
+<span id="cb124-16"><a href="#cb124-16" aria-hidden="true" tabindex="-1"></a>      <span class="fu">selectInput</span>(<span class="st">"eaves"</span>, <span class="st">"Eaves"</span>,</span>
+<span id="cb124-17"><a href="#cb124-17" aria-hidden="true" tabindex="-1"></a>                  <span class="at">choices =</span> <span class="fu">c</span>(<span class="st">"All"</span>, <span class="fu">unique</span>(fire_map<span class="sc">$</span>X..Eaves))),</span>
+<span id="cb124-18"><a href="#cb124-18" aria-hidden="true" tabindex="-1"></a>      <span class="fu">selectInput</span>(<span class="st">"siding"</span>, <span class="st">"Exterior Siding"</span>,</span>
+<span id="cb124-19"><a href="#cb124-19" aria-hidden="true" tabindex="-1"></a>                  <span class="at">choices =</span> <span class="fu">c</span>(<span class="st">"All"</span>, <span class="fu">unique</span>(fire_map<span class="sc">$</span>X..Exterior.Siding))),</span>
+<span id="cb124-20"><a href="#cb124-20" aria-hidden="true" tabindex="-1"></a>      <span class="fu">selectInput</span>(<span class="st">"window"</span>, <span class="st">"Window Pane"</span>,</span>
+<span id="cb124-21"><a href="#cb124-21" aria-hidden="true" tabindex="-1"></a>                  <span class="at">choices =</span> <span class="fu">c</span>(<span class="st">"All"</span>, <span class="fu">unique</span>(fire_map<span class="sc">$</span>X..Window.Pane))),</span>
+<span id="cb124-22"><a href="#cb124-22" aria-hidden="true" tabindex="-1"></a>      <span class="fu">selectInput</span>(<span class="st">"grade"</span>, <span class="st">"Deck Porch on Grade"</span>,</span>
+<span id="cb124-23"><a href="#cb124-23" aria-hidden="true" tabindex="-1"></a>                  <span class="at">choices =</span> <span class="fu">c</span>(<span class="st">"All"</span>, <span class="fu">unique</span>(fire_map<span class="sc">$</span>X..Deck.Porch.On.Grade))),</span>
+<span id="cb124-24"><a href="#cb124-24" aria-hidden="true" tabindex="-1"></a>      <span class="fu">selectInput</span>(<span class="st">"elevated"</span>, <span class="st">"Deck Porch Elevated"</span>, </span>
+<span id="cb124-25"><a href="#cb124-25" aria-hidden="true" tabindex="-1"></a>                  <span class="at">choices =</span> <span class="fu">c</span>(<span class="st">"All"</span>, <span class="fu">unique</span>(fire_map<span class="sc">$</span>X..Deck.Porch.Elevated))),</span>
+<span id="cb124-26"><a href="#cb124-26" aria-hidden="true" tabindex="-1"></a>      <span class="fu">selectInput</span>(<span class="st">"cover"</span>, <span class="st">"Patio Cover Carport Attached to Strucure"</span>,</span>
+<span id="cb124-27"><a href="#cb124-27" aria-hidden="true" tabindex="-1"></a>                  <span class="at">choices =</span> <span class="fu">c</span>(<span class="st">"All"</span>, <span class="fu">unique</span>(fire_map<span class="sc">$</span>X..Patio.Cover.Carport.Attached.to.Structure))),</span>
+<span id="cb124-28"><a href="#cb124-28" aria-hidden="true" tabindex="-1"></a>      <span class="fu">selectInput</span>(<span class="st">"fence"</span>, <span class="st">"Fence Attached to Strucutre"</span>,</span>
+<span id="cb124-29"><a href="#cb124-29" aria-hidden="true" tabindex="-1"></a>                  <span class="at">choices =</span> <span class="fu">c</span>(<span class="st">"All"</span>, <span class="fu">unique</span>(fire_map<span class="sc">$</span>X..Fence.Attached.to.Structure)))</span>
+<span id="cb124-30"><a href="#cb124-30" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb124-31"><a href="#cb124-31" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mainPanel</span>(<span class="fu">leafletOutput</span>(<span class="st">"map"</span>, <span class="at">height =</span> <span class="dv">600</span>))</span>
+<span id="cb124-32"><a href="#cb124-32" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb124-33"><a href="#cb124-33" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb124-34"><a href="#cb124-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb124-35"><a href="#cb124-35" aria-hidden="true" tabindex="-1"></a><span class="co">#creating server</span></span>
+<span id="cb124-36"><a href="#cb124-36" aria-hidden="true" tabindex="-1"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output) {</span>
+<span id="cb124-37"><a href="#cb124-37" aria-hidden="true" tabindex="-1"></a>  output<span class="sc">$</span>map <span class="ot">&lt;-</span> <span class="fu">renderLeaflet</span>({</span>
+<span id="cb124-38"><a href="#cb124-38" aria-hidden="true" tabindex="-1"></a>    data <span class="ot">&lt;-</span> fire_map</span>
+<span id="cb124-39"><a href="#cb124-39" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb124-40"><a href="#cb124-40" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (input<span class="sc">$</span>roof <span class="sc">!=</span> <span class="st">"All"</span>){</span>
+<span id="cb124-41"><a href="#cb124-41" aria-hidden="true" tabindex="-1"></a>      data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
+<span id="cb124-42"><a href="#cb124-42" aria-hidden="true" tabindex="-1"></a>        <span class="fu">filter</span>(X..Roof.Construction <span class="sc">==</span> input<span class="sc">$</span>roof)</span>
+<span id="cb124-43"><a href="#cb124-43" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb124-44"><a href="#cb124-44" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb124-45"><a href="#cb124-45" aria-hidden="true" tabindex="-1"></a>     <span class="cf">if</span> (input<span class="sc">$</span>eaves <span class="sc">!=</span> <span class="st">"All"</span>){</span>
+<span id="cb124-46"><a href="#cb124-46" aria-hidden="true" tabindex="-1"></a>      data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
+<span id="cb124-47"><a href="#cb124-47" aria-hidden="true" tabindex="-1"></a>        <span class="fu">filter</span>(X..Eaves <span class="sc">==</span> input<span class="sc">$</span>eaves)</span>
+<span id="cb124-48"><a href="#cb124-48" aria-hidden="true" tabindex="-1"></a>     }</span>
+<span id="cb124-49"><a href="#cb124-49" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb124-50"><a href="#cb124-50" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (input<span class="sc">$</span>siding <span class="sc">!=</span> <span class="st">"All"</span>){</span>
+<span id="cb124-51"><a href="#cb124-51" aria-hidden="true" tabindex="-1"></a>      data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
+<span id="cb124-52"><a href="#cb124-52" aria-hidden="true" tabindex="-1"></a>        <span class="fu">filter</span>(X..Exterior.Siding <span class="sc">==</span> input<span class="sc">$</span>siding)</span>
+<span id="cb124-53"><a href="#cb124-53" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb124-54"><a href="#cb124-54" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (input<span class="sc">$</span>window <span class="sc">!=</span> <span class="st">"All"</span>){</span>
+<span id="cb124-55"><a href="#cb124-55" aria-hidden="true" tabindex="-1"></a>      data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
+<span id="cb124-56"><a href="#cb124-56" aria-hidden="true" tabindex="-1"></a>        <span class="fu">filter</span>(X..Window.Pane <span class="sc">==</span> input<span class="sc">$</span>window)</span>
+<span id="cb124-57"><a href="#cb124-57" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb124-58"><a href="#cb124-58" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb124-59"><a href="#cb124-59" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (input<span class="sc">$</span>grade <span class="sc">!=</span> <span class="st">"All"</span>){</span>
+<span id="cb124-60"><a href="#cb124-60" aria-hidden="true" tabindex="-1"></a>      data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
+<span id="cb124-61"><a href="#cb124-61" aria-hidden="true" tabindex="-1"></a>        <span class="fu">filter</span>(X..Deck.Porch.On.Grade <span class="sc">==</span> input<span class="sc">$</span>grade)</span>
+<span id="cb124-62"><a href="#cb124-62" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb124-63"><a href="#cb124-63" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb124-64"><a href="#cb124-64" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (input<span class="sc">$</span>elevated <span class="sc">!=</span> <span class="st">"All"</span>){</span>
+<span id="cb124-65"><a href="#cb124-65" aria-hidden="true" tabindex="-1"></a>      data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
+<span id="cb124-66"><a href="#cb124-66" aria-hidden="true" tabindex="-1"></a>        <span class="fu">filter</span>(X..Deck.Porch.Elevated <span class="sc">==</span> input<span class="sc">$</span>elevated)</span>
+<span id="cb124-67"><a href="#cb124-67" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb124-68"><a href="#cb124-68" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb124-69"><a href="#cb124-69" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (input<span class="sc">$</span>cover <span class="sc">!=</span> <span class="st">"All"</span>){</span>
+<span id="cb124-70"><a href="#cb124-70" aria-hidden="true" tabindex="-1"></a>      data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
+<span id="cb124-71"><a href="#cb124-71" aria-hidden="true" tabindex="-1"></a>        <span class="fu">filter</span>(X..Patio.Cover.Carport.Attached.to.Structure <span class="sc">==</span> input<span class="sc">$</span>cover)</span>
+<span id="cb124-72"><a href="#cb124-72" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb124-73"><a href="#cb124-73" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb124-74"><a href="#cb124-74" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (input<span class="sc">$</span>fence <span class="sc">!=</span> <span class="st">"All"</span>){</span>
+<span id="cb124-75"><a href="#cb124-75" aria-hidden="true" tabindex="-1"></a>      data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
+<span id="cb124-76"><a href="#cb124-76" aria-hidden="true" tabindex="-1"></a>        <span class="fu">filter</span>(X..Fence.Attached.to.Structure <span class="sc">==</span> input<span class="sc">$</span>fence)</span>
+<span id="cb124-77"><a href="#cb124-77" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb124-78"><a href="#cb124-78" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb124-79"><a href="#cb124-79" aria-hidden="true" tabindex="-1"></a>    <span class="fu">leaflet</span>(data) <span class="sc">|&gt;</span></span>
+<span id="cb124-80"><a href="#cb124-80" aria-hidden="true" tabindex="-1"></a>      <span class="fu">addTiles</span>() <span class="sc">|&gt;</span></span>
+<span id="cb124-81"><a href="#cb124-81" aria-hidden="true" tabindex="-1"></a>      <span class="fu">setView</span>(<span class="at">lng =</span> <span class="sc">-</span><span class="fl">119.5</span>, <span class="at">lat =</span> <span class="dv">37</span>, <span class="at">zoom =</span> <span class="dv">6</span>) <span class="sc">|&gt;</span></span>
+<span id="cb124-82"><a href="#cb124-82" aria-hidden="true" tabindex="-1"></a>      <span class="fu">addCircleMarkers</span>(</span>
+<span id="cb124-83"><a href="#cb124-83" aria-hidden="true" tabindex="-1"></a>        <span class="at">lng =</span> <span class="sc">~</span>data<span class="sc">$</span>Longitude,</span>
+<span id="cb124-84"><a href="#cb124-84" aria-hidden="true" tabindex="-1"></a>        <span class="at">lat =</span> <span class="sc">~</span>data<span class="sc">$</span>Latitude,</span>
+<span id="cb124-85"><a href="#cb124-85" aria-hidden="true" tabindex="-1"></a>        <span class="at">radius =</span> <span class="dv">3</span>,</span>
+<span id="cb124-86"><a href="#cb124-86" aria-hidden="true" tabindex="-1"></a>        <span class="at">popup =</span> <span class="sc">~</span>data<span class="sc">$</span>binary_damage,</span>
+<span id="cb124-87"><a href="#cb124-87" aria-hidden="true" tabindex="-1"></a>        <span class="at">color =</span> <span class="sc">~</span><span class="fu">pal</span>(data<span class="sc">$</span>binary_damage)</span>
+<span id="cb124-88"><a href="#cb124-88" aria-hidden="true" tabindex="-1"></a>      ) <span class="sc">|&gt;</span></span>
+<span id="cb124-89"><a href="#cb124-89" aria-hidden="true" tabindex="-1"></a>      <span class="fu">addLegend</span>(</span>
+<span id="cb124-90"><a href="#cb124-90" aria-hidden="true" tabindex="-1"></a>        <span class="at">pal =</span> pal,</span>
+<span id="cb124-91"><a href="#cb124-91" aria-hidden="true" tabindex="-1"></a>        <span class="at">values =</span> data<span class="sc">$</span>binary_damage, </span>
+<span id="cb124-92"><a href="#cb124-92" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Type of Damage"</span></span>
+<span id="cb124-93"><a href="#cb124-93" aria-hidden="true" tabindex="-1"></a>      )</span>
+<span id="cb124-94"><a href="#cb124-94" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb124-95"><a href="#cb124-95" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb124-96"><a href="#cb124-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb124-97"><a href="#cb124-97" aria-hidden="true" tabindex="-1"></a><span class="co">#running shiny</span></span>
+<span id="cb124-98"><a href="#cb124-98" aria-hidden="true" tabindex="-1"></a><span class="fu">shinyApp</span>(<span class="at">ui =</span> ui, <span class="at">server =</span> server)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<p></p><div style="width: 100% ; height: 400px ; text-align: center; box-sizing: border-box; -moz-box-sizing: border-box; -webkit-box-sizing: border-box;" class="muted well">Shiny applications not supported in static R Markdown documents</div><p></p>
+</div>
+</div>
+<p>Using R’s Leaflet and Shiny, we built an interactive map of California where you can filter through the predictor variables we used and see where the damaged and not damaged structures are. The interface is pretty easy to understand. We are first shown a map with all points from the data set with available coordinates. Then, we have a side panel with each of the predictors we used in our models. Some of the structural type predictors are roof construction or fence attached. With each predictor, there is a drop down bar that lets you filter through the structural type. We think this interactive map might be useful because you can mix different structures to see how common it is to have those combinations, or if any structures sharing such combinations have a history of being damaged by fire.</p>
 </section>
 
 </main>
