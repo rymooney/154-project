@@ -1147,4 +1147,114 @@ knitr::kable(
 )
 ```
 # Interactive Visualization
+```{r}
+library(leaflet)
+library(shiny)
+```
+
+```{r}
+fire_map <- fire_data_new |>
+  filter(!is.na(Latitude), !is.na(Longitude))
+
+pal <- colorFactor(
+  palette = c("red","blue"),
+  levels = c("Damaged", "No Damage")
+)
+
+#user interface
+ui <- fluidPage(
+  titlePanel("California Fire Structure Damage"),
+  sidebarLayout(
+    sidebarPanel(
+      selectInput("roof", "Roof Construction",
+                  choices = c("All", unique(fire_map$X..Roof.Construction))),
+      selectInput("eaves", "Eaves",
+                  choices = c("All", unique(fire_map$X..Eaves))),
+      selectInput("siding", "Exterior Siding",
+                  choices = c("All", unique(fire_map$X..Exterior.Siding))),
+      selectInput("window", "Window Pane",
+                  choices = c("All", unique(fire_map$X..Window.Pane))),
+      selectInput("grade", "Deck Porch on Grade",
+                  choices = c("All", unique(fire_map$X..Deck.Porch.On.Grade))),
+      selectInput("elevated", "Deck Porch Elevated", 
+                  choices = c("All", unique(fire_map$X..Deck.Porch.Elevated))),
+      selectInput("cover", "Patio Cover Carport Attached to Strucure",
+                  choices = c("All", unique(fire_map$X..Patio.Cover.Carport.Attached.to.Structure))),
+      selectInput("fence", "Fence Attached to Strucutre",
+                  choices = c("All", unique(fire_map$X..Fence.Attached.to.Structure)))
+    ),
+    mainPanel(leafletOutput("map", height = 600))
+  )
+)
+
+#creating server
+server <- function(input, output) {
+  output$map <- renderLeaflet({
+    data <- fire_map
+    
+    if (input$roof != "All"){
+      data <- data |>
+        filter(X..Roof.Construction == input$roof)
+    }
+    
+     if (input$eaves != "All"){
+      data <- data |>
+        filter(X..Eaves == input$eaves)
+     }
+    
+      if (input$siding != "All"){
+      data <- data |>
+        filter(X..Exterior.Siding == input$siding)
+      }
+      if (input$window != "All"){
+      data <- data |>
+        filter(X..Window.Pane == input$window)
+      }
+    
+      if (input$grade != "All"){
+      data <- data |>
+        filter(X..Deck.Porch.On.Grade == input$grade)
+      }
+    
+      if (input$elevated != "All"){
+      data <- data |>
+        filter(X..Deck.Porch.Elevated == input$elevated)
+      }
+    
+      if (input$cover != "All"){
+      data <- data |>
+        filter(X..Patio.Cover.Carport.Attached.to.Structure == input$cover)
+      }
+    
+      if (input$fence != "All"){
+      data <- data |>
+        filter(X..Fence.Attached.to.Structure == input$fence)
+      }
+    
+    leaflet(data) |>
+      addTiles() |>
+      setView(lng = -119.5, lat = 37, zoom = 6) |>
+      addCircleMarkers(
+        lng = ~data$Longitude,
+        lat = ~data$Latitude,
+        radius = 3,
+        popup = ~data$binary_damage,
+        color = ~pal(data$binary_damage)
+      ) |>
+      addLegend(
+        pal = pal,
+        values = data$binary_damage, 
+        title = "Type of Damage"
+      )
+  })
+}
+
+#running shiny
+shinyApp(ui = ui, server = server)
+
+
+```
+
+Using R's Leaflet and Shiny, we built an interactive map of California where you can filter through the predictor variables we used and see where the damaged and not damaged structures are. The interface is pretty easy to understand. We are first shown a map with all points from the data set with available coordinates. Then, we have a side panel with each of the predictors we used in our models. Some of the structural type predictors are roof construction or fence attached. With each predictor, there is a drop down bar that lets you filter through the structural type. We think this interactive map might be useful because you can mix different structures to see how common it is to have those combinations, or if any structures sharing such combinations have a history of being damaged by fire. 
+
 
