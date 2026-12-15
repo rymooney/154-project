@@ -8,7 +8,7 @@
 
 <meta name="author" content="Veronica De Leon, Ryan Mooney, Amber Feng">
 
-<title>Is Your House Fire-Resiliant? A Machine Learning Approach to Predicting Residential Wildfire Resilience</title>
+<title>Is Your House Fire-Resilient? A Machine Learning Approach to Predicting Residential Wildfire Resilience</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Is Your House Fire-Resiliant? A Machine Learning Approach to Predicting Residential Wildfire Resilience</h1>
+<h1 class="title">Is Your House Fire-Resilient? A Machine Learning Approach to Predicting Residential Wildfire Resilience</h1>
 </div>
 
 
@@ -106,8 +106,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="data-selection-and-research-question-testing-if-i-can-push" class="level1">
-<h1>Data Selection and Research Question (testing if i can push)</h1>
+<section id="data-selection-and-research-question" class="level1">
+<h1>Data Selection and Research Question</h1>
 <p>From January 7 to 31, 2025, 14 destructive wildfires affected the Los Angeles metropolitan area and San Diego County in California, United States. The wildfires killed at least 31 people, forced more than 200,000 to evacuate, destroyed around 20,000 homes and structures, and burned more than 57,529 acres. However, while some houses were completely destroyed, others in the same neighborhoods remained largely intact.</p>
 <p>In order to understand the reason underneath this contrast in housing damages and to suggest better wildfire mitigation strategies, we decided to investigate whether some structural and environmental characteristics are predictive of residential wildfire resilience. How accurately can machine learning models predict the severity of structural damage? And what are the trade-offs and caveats of different algorithms when predicting residential wildfire resilience? We hope, by answering these questions, more suggestions can be created for better residential construction practices and building regulations.</p>
 <p>We decided to use the CAL FIRE Damage Inspection (DINS) data set, published by the California Department of Forestry and Fire Protection. This data set documents all structures impacted by wild land fire within the California’s Statewide Responsibility Area (SRA) that are inside or within 300 feet of the fire perimeter. Therefore, the population represented by our study is wildfire-exposed residential structures rather than all residential properties in California. Furthermore, as the data author noted on CAL Open DATA website, “Fire damage and poor access are major limiting factors for damage inspectors. All inspections are conducted using a systematic inspection process, however not all structures impacted by the fire may be identified due to these factors.” Therefore, a small margin of error is expected. Severe damage may prevent inspectors from identifying original structural characteristics, introducing potential bias. Therefore, our team’s data preparation will involve addressing missing values, inconsistent entries, and potential class imbalance. Our findings should be interpreted as predictive associations rather than causal relationships, with limited generalization beyond the population represented by the data set due to California’s unique climate and geographic characteristics.</p>
@@ -1390,7 +1390,7 @@ X..Fence.Attached.to.Structure                       1455.633</code></pre>
 <span id="cb82-31"><a href="#cb82-31" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb82-32"><a href="#cb82-32" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(x_train_reduced)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 105545     52</code></pre>
+<pre><code>[1] 105545     53</code></pre>
 </div>
 </div>
 <p>Training SVM (using cross validation to tune parameters - only used 3 to save computational time):</p>
@@ -1683,281 +1683,203 @@ Actual      No Damage Damaged
 </table>
 </div>
 </div>
-<p>The lower predictive performance of the semantic embedding SVM suggests that linguistic similarity does not necessarily correspond to similarity in wildfire resilience. Although the pretrained language model captures contextual relationships between construction materials, these relationships may not align with their physical properties or empirical associations with structural damage. To ensure the soundness of the model itself is preserved, we also ran the version below with no dimensional reduction:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb118"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb118-1"><a href="#cb118-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Construct full-dimensional training embedding matrix</span></span>
-<span id="cb118-2"><a href="#cb118-2" aria-hidden="true" tabindex="-1"></a>x_train_full <span class="ot">&lt;-</span> <span class="fu">do.call</span>(cbind, <span class="fu">lapply</span>(predictors, <span class="cf">function</span>(var) {</span>
-<span id="cb118-3"><a href="#cb118-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb118-4"><a href="#cb118-4" aria-hidden="true" tabindex="-1"></a>  info <span class="ot">&lt;-</span> embedding_info[[var]]</span>
-<span id="cb118-5"><a href="#cb118-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb118-6"><a href="#cb118-6" aria-hidden="true" tabindex="-1"></a>  values <span class="ot">&lt;-</span> <span class="fu">trimws</span>(<span class="fu">as.character</span>(fire_train[[var]]))</span>
-<span id="cb118-7"><a href="#cb118-7" aria-hidden="true" tabindex="-1"></a>  values[<span class="fu">is.na</span>(values) <span class="sc">|</span> values <span class="sc">==</span> <span class="st">""</span>] <span class="ot">&lt;-</span> <span class="st">"Unknown"</span></span>
-<span id="cb118-8"><a href="#cb118-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb118-9"><a href="#cb118-9" aria-hidden="true" tabindex="-1"></a>  E <span class="ot">&lt;-</span> <span class="fu">scale</span>(info<span class="sc">$</span>embeddings,</span>
-<span id="cb118-10"><a href="#cb118-10" aria-hidden="true" tabindex="-1"></a>             <span class="at">center =</span> info<span class="sc">$</span>center,</span>
-<span id="cb118-11"><a href="#cb118-11" aria-hidden="true" tabindex="-1"></a>             <span class="at">scale =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb118-12"><a href="#cb118-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb118-13"><a href="#cb118-13" aria-hidden="true" tabindex="-1"></a>  E[<span class="fu">match</span>(values, <span class="fu">rownames</span>(E)), , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
-<span id="cb118-14"><a href="#cb118-14" aria-hidden="true" tabindex="-1"></a>}))</span>
-<span id="cb118-15"><a href="#cb118-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb118-16"><a href="#cb118-16" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(x_train_full)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Training SVM using the same best cost from previous cv.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb119"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb119-1"><a href="#cb119-1" aria-hidden="true" tabindex="-1"></a>best_cost_full <span class="ot">&lt;-</span> best_cost</span>
-<span id="cb119-2"><a href="#cb119-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb119-3"><a href="#cb119-3" aria-hidden="true" tabindex="-1"></a>svm_model_full <span class="ot">&lt;-</span> <span class="fu">LiblineaR</span>(</span>
-<span id="cb119-4"><a href="#cb119-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> x_train_full,</span>
-<span id="cb119-5"><a href="#cb119-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">target =</span> y_train,</span>
-<span id="cb119-6"><a href="#cb119-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="dv">2</span>,</span>
-<span id="cb119-7"><a href="#cb119-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">cost =</span> best_cost_full,</span>
-<span id="cb119-8"><a href="#cb119-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">bias =</span> <span class="dv">1</span></span>
-<span id="cb119-9"><a href="#cb119-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Employing the svm version with no dimensional reduction</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb120"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb120-1"><a href="#cb120-1" aria-hidden="true" tabindex="-1"></a>x_test_full <span class="ot">&lt;-</span> <span class="fu">do.call</span>(cbind, <span class="fu">lapply</span>(predictors, <span class="cf">function</span>(var) {</span>
-<span id="cb120-2"><a href="#cb120-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb120-3"><a href="#cb120-3" aria-hidden="true" tabindex="-1"></a>  info <span class="ot">&lt;-</span> embedding_info[[var]]</span>
-<span id="cb120-4"><a href="#cb120-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb120-5"><a href="#cb120-5" aria-hidden="true" tabindex="-1"></a>  values <span class="ot">&lt;-</span> <span class="fu">trimws</span>(<span class="fu">as.character</span>(fire_test[[var]]))</span>
-<span id="cb120-6"><a href="#cb120-6" aria-hidden="true" tabindex="-1"></a>  values[<span class="fu">is.na</span>(values) <span class="sc">|</span> values <span class="sc">==</span> <span class="st">""</span>] <span class="ot">&lt;-</span> <span class="st">"Unknown"</span></span>
-<span id="cb120-7"><a href="#cb120-7" aria-hidden="true" tabindex="-1"></a>  categories <span class="ot">&lt;-</span> <span class="fu">unique</span>(values)</span>
-<span id="cb120-8"><a href="#cb120-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb120-9"><a href="#cb120-9" aria-hidden="true" tabindex="-1"></a>  descriptions <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="fu">gsub</span>(<span class="st">"</span><span class="sc">\\</span><span class="st">."</span>, <span class="st">" "</span>, var), categories)</span>
-<span id="cb120-10"><a href="#cb120-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb120-11"><a href="#cb120-11" aria-hidden="true" tabindex="-1"></a>  E <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(model<span class="sc">$</span><span class="fu">encode</span>(</span>
-<span id="cb120-12"><a href="#cb120-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">as.list</span>(descriptions),</span>
-<span id="cb120-13"><a href="#cb120-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">normalize_embeddings =</span> <span class="cn">TRUE</span></span>
-<span id="cb120-14"><a href="#cb120-14" aria-hidden="true" tabindex="-1"></a>  ))</span>
-<span id="cb120-15"><a href="#cb120-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb120-16"><a href="#cb120-16" aria-hidden="true" tabindex="-1"></a>  E <span class="ot">&lt;-</span> <span class="fu">scale</span>(E, <span class="at">center =</span> info<span class="sc">$</span>center, <span class="at">scale =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb120-17"><a href="#cb120-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb120-18"><a href="#cb120-18" aria-hidden="true" tabindex="-1"></a>  E[<span class="fu">match</span>(values, categories), , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
-<span id="cb120-19"><a href="#cb120-19" aria-hidden="true" tabindex="-1"></a>}))</span>
-<span id="cb120-20"><a href="#cb120-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb120-21"><a href="#cb120-21" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(x_test_full)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Training and test prediction</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb121"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb121-1"><a href="#cb121-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Predict test outcomes</span></span>
-<span id="cb121-2"><a href="#cb121-2" aria-hidden="true" tabindex="-1"></a>test_predictions_full <span class="ot">&lt;-</span> <span class="fu">predict</span>(</span>
-<span id="cb121-3"><a href="#cb121-3" aria-hidden="true" tabindex="-1"></a>  svm_model_full, x_test_full</span>
-<span id="cb121-4"><a href="#cb121-4" aria-hidden="true" tabindex="-1"></a>)<span class="sc">$</span>predictions</span>
-<span id="cb121-5"><a href="#cb121-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb121-6"><a href="#cb121-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Convert predictions back to labels</span></span>
-<span id="cb121-7"><a href="#cb121-7" aria-hidden="true" tabindex="-1"></a>test_predictions_full <span class="ot">&lt;-</span> <span class="fu">factor</span>(</span>
-<span id="cb121-8"><a href="#cb121-8" aria-hidden="true" tabindex="-1"></a>  test_predictions_full,</span>
-<span id="cb121-9"><a href="#cb121-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
-<span id="cb121-10"><a href="#cb121-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"No Damage"</span>, <span class="st">"Damaged"</span>)</span>
-<span id="cb121-11"><a href="#cb121-11" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb121-12"><a href="#cb121-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb121-13"><a href="#cb121-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Confusion matrix</span></span>
-<span id="cb121-14"><a href="#cb121-14" aria-hidden="true" tabindex="-1"></a>test_table_full <span class="ot">&lt;-</span> <span class="fu">table</span>(</span>
-<span id="cb121-15"><a href="#cb121-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">Actual =</span> test_actual,</span>
-<span id="cb121-16"><a href="#cb121-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">Predicted =</span> test_predictions_full</span>
-<span id="cb121-17"><a href="#cb121-17" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb121-18"><a href="#cb121-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb121-19"><a href="#cb121-19" aria-hidden="true" tabindex="-1"></a>test_table_full</span>
-<span id="cb121-20"><a href="#cb121-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb121-21"><a href="#cb121-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate performance metrics</span></span>
-<span id="cb121-22"><a href="#cb121-22" aria-hidden="true" tabindex="-1"></a>test_accuracy_full <span class="ot">&lt;-</span> <span class="fu">mean</span>(test_predictions_full <span class="sc">==</span> test_actual)</span>
-<span id="cb121-23"><a href="#cb121-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb121-24"><a href="#cb121-24" aria-hidden="true" tabindex="-1"></a>test_sensitivity_full <span class="ot">&lt;-</span> test_table_full[<span class="st">"Damaged"</span>, <span class="st">"Damaged"</span>] <span class="sc">/</span></span>
-<span id="cb121-25"><a href="#cb121-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sum</span>(test_table_full[<span class="st">"Damaged"</span>, ])</span>
-<span id="cb121-26"><a href="#cb121-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb121-27"><a href="#cb121-27" aria-hidden="true" tabindex="-1"></a>test_specificity_full <span class="ot">&lt;-</span> test_table_full[<span class="st">"No Damage"</span>, <span class="st">"No Damage"</span>] <span class="sc">/</span></span>
-<span id="cb121-28"><a href="#cb121-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sum</span>(test_table_full[<span class="st">"No Damage"</span>, ])</span>
-<span id="cb121-29"><a href="#cb121-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb121-30"><a href="#cb121-30" aria-hidden="true" tabindex="-1"></a>test_accuracy_full</span>
-<span id="cb121-31"><a href="#cb121-31" aria-hidden="true" tabindex="-1"></a>test_sensitivity_full</span>
-<span id="cb121-32"><a href="#cb121-32" aria-hidden="true" tabindex="-1"></a>test_specificity_full</span>
-<span id="cb121-33"><a href="#cb121-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb121-34"><a href="#cb121-34" aria-hidden="true" tabindex="-1"></a><span class="co"># Predict training outcomes</span></span>
-<span id="cb121-35"><a href="#cb121-35" aria-hidden="true" tabindex="-1"></a>train_predictions_full <span class="ot">&lt;-</span> <span class="fu">predict</span>(</span>
-<span id="cb121-36"><a href="#cb121-36" aria-hidden="true" tabindex="-1"></a>  svm_model_full, x_train_full</span>
-<span id="cb121-37"><a href="#cb121-37" aria-hidden="true" tabindex="-1"></a>)<span class="sc">$</span>predictions</span>
-<span id="cb121-38"><a href="#cb121-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb121-39"><a href="#cb121-39" aria-hidden="true" tabindex="-1"></a><span class="co"># Convert predictions back to labels</span></span>
-<span id="cb121-40"><a href="#cb121-40" aria-hidden="true" tabindex="-1"></a>train_predictions_full <span class="ot">&lt;-</span> <span class="fu">factor</span>(</span>
-<span id="cb121-41"><a href="#cb121-41" aria-hidden="true" tabindex="-1"></a>  train_predictions_full,</span>
-<span id="cb121-42"><a href="#cb121-42" aria-hidden="true" tabindex="-1"></a>  <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
-<span id="cb121-43"><a href="#cb121-43" aria-hidden="true" tabindex="-1"></a>  <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"No Damage"</span>, <span class="st">"Damaged"</span>)</span>
-<span id="cb121-44"><a href="#cb121-44" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb121-45"><a href="#cb121-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb121-46"><a href="#cb121-46" aria-hidden="true" tabindex="-1"></a><span class="co"># Confusion matrix</span></span>
-<span id="cb121-47"><a href="#cb121-47" aria-hidden="true" tabindex="-1"></a>train_table_full <span class="ot">&lt;-</span> <span class="fu">table</span>(</span>
-<span id="cb121-48"><a href="#cb121-48" aria-hidden="true" tabindex="-1"></a>  <span class="at">Actual =</span> train_actual,</span>
-<span id="cb121-49"><a href="#cb121-49" aria-hidden="true" tabindex="-1"></a>  <span class="at">Predicted =</span> train_predictions_full</span>
-<span id="cb121-50"><a href="#cb121-50" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb121-51"><a href="#cb121-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb121-52"><a href="#cb121-52" aria-hidden="true" tabindex="-1"></a>train_table_full</span>
-<span id="cb121-53"><a href="#cb121-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb121-54"><a href="#cb121-54" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate performance metrics</span></span>
-<span id="cb121-55"><a href="#cb121-55" aria-hidden="true" tabindex="-1"></a>train_accuracy_full <span class="ot">&lt;-</span> <span class="fu">mean</span>(train_predictions_full <span class="sc">==</span> train_actual)</span>
-<span id="cb121-56"><a href="#cb121-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb121-57"><a href="#cb121-57" aria-hidden="true" tabindex="-1"></a>train_sensitivity_full <span class="ot">&lt;-</span> train_table_full[<span class="st">"Damaged"</span>, <span class="st">"Damaged"</span>] <span class="sc">/</span></span>
-<span id="cb121-58"><a href="#cb121-58" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sum</span>(train_table_full[<span class="st">"Damaged"</span>, ])</span>
-<span id="cb121-59"><a href="#cb121-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb121-60"><a href="#cb121-60" aria-hidden="true" tabindex="-1"></a>train_specificity_full <span class="ot">&lt;-</span> train_table_full[<span class="st">"No Damage"</span>, <span class="st">"No Damage"</span>] <span class="sc">/</span></span>
-<span id="cb121-61"><a href="#cb121-61" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sum</span>(train_table_full[<span class="st">"No Damage"</span>, ])</span>
-<span id="cb121-62"><a href="#cb121-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb121-63"><a href="#cb121-63" aria-hidden="true" tabindex="-1"></a>train_accuracy_full</span>
-<span id="cb121-64"><a href="#cb121-64" aria-hidden="true" tabindex="-1"></a>train_sensitivity_full</span>
-<span id="cb121-65"><a href="#cb121-65" aria-hidden="true" tabindex="-1"></a>train_specificity_full</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<p>The lower predictive performance of the semantic embedding SVM suggests that linguistic similarity does not necessarily correspond to similarity in wildfire resilience. Although the pretrained language model captures contextual relationships between construction materials, these relationships may not align with their physical properties or empirical associations with structural damage.</p>
+<p>To investigate whether dimensionality reduction contributed to the lower predictive performance, we also trained an SVM using the full 3,456-dimensional semantic embeddings. The unreduced model achieved a test accuracy of 85.21%, sensitivity of 77.56%, and specificity of 96.13%, nearly identical to those of the reduced model (85.22%, 77.64%, and 96.03%, respectively). Both semantic embedding models underperformed the traditional SVM in overall accuracy and sensitivity.</p>
+<p>These results suggest that dimensionality reduction was not the primary cause of the lower predictive performance. Rather, the limitations may stem from the semantic representation itself. Given the substantially higher computational cost and negligible performance improvement, we omitted the implementation of the unreduced model from this file to reduce computational runtime and improve reproducibility.</p>
 <p>Comparison across all SVMs:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb122"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb122-1"><a href="#cb122-1" aria-hidden="true" tabindex="-1"></a>comparison_all <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb122-2"><a href="#cb122-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">Metric =</span> <span class="fu">c</span>(<span class="st">"Accuracy"</span>, <span class="st">"Sensitivity"</span>, <span class="st">"Specificity"</span>),</span>
-<span id="cb122-3"><a href="#cb122-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb122-4"><a href="#cb122-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Traditional =</span> <span class="fu">c</span>(</span>
-<span id="cb122-5"><a href="#cb122-5" aria-hidden="true" tabindex="-1"></a>    test_accuracy,</span>
-<span id="cb122-6"><a href="#cb122-6" aria-hidden="true" tabindex="-1"></a>    test_sensitivity,</span>
-<span id="cb122-7"><a href="#cb122-7" aria-hidden="true" tabindex="-1"></a>    test_specificity</span>
-<span id="cb122-8"><a href="#cb122-8" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb122-9"><a href="#cb122-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb122-10"><a href="#cb122-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">Semantic_Reduced =</span> <span class="fu">c</span>(</span>
-<span id="cb122-11"><a href="#cb122-11" aria-hidden="true" tabindex="-1"></a>    test_accuracy_embed,</span>
-<span id="cb122-12"><a href="#cb122-12" aria-hidden="true" tabindex="-1"></a>    test_sensitivity_embed,</span>
-<span id="cb122-13"><a href="#cb122-13" aria-hidden="true" tabindex="-1"></a>    test_specificity_embed</span>
-<span id="cb122-14"><a href="#cb122-14" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb122-15"><a href="#cb122-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb122-16"><a href="#cb122-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">Semantic_Full =</span> <span class="fu">c</span>(</span>
-<span id="cb122-17"><a href="#cb122-17" aria-hidden="true" tabindex="-1"></a>    test_accuracy_full,</span>
-<span id="cb122-18"><a href="#cb122-18" aria-hidden="true" tabindex="-1"></a>    test_sensitivity_full,</span>
-<span id="cb122-19"><a href="#cb122-19" aria-hidden="true" tabindex="-1"></a>    test_specificity_full</span>
-<span id="cb122-20"><a href="#cb122-20" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb122-21"><a href="#cb122-21" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb122-22"><a href="#cb122-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb122-23"><a href="#cb122-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Format percentages</span></span>
-<span id="cb122-24"><a href="#cb122-24" aria-hidden="true" tabindex="-1"></a>comparison_all[<span class="sc">-</span><span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="fu">lapply</span>(</span>
-<span id="cb122-25"><a href="#cb122-25" aria-hidden="true" tabindex="-1"></a>  comparison_all[<span class="sc">-</span><span class="dv">1</span>],</span>
-<span id="cb122-26"><a href="#cb122-26" aria-hidden="true" tabindex="-1"></a>  <span class="cf">function</span>(x) <span class="fu">sprintf</span>(<span class="st">"%.2f%%"</span>, x <span class="sc">*</span> <span class="dv">100</span>)</span>
-<span id="cb122-27"><a href="#cb122-27" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb122-28"><a href="#cb122-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb122-29"><a href="#cb122-29" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
-<span id="cb122-30"><a href="#cb122-30" aria-hidden="true" tabindex="-1"></a>  comparison_all,</span>
-<span id="cb122-31"><a href="#cb122-31" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(</span>
-<span id="cb122-32"><a href="#cb122-32" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Metric"</span>,</span>
-<span id="cb122-33"><a href="#cb122-33" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Traditional SVM"</span>,</span>
-<span id="cb122-34"><a href="#cb122-34" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Reduced Semantic SVM"</span>,</span>
-<span id="cb122-35"><a href="#cb122-35" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Full Semantic SVM"</span></span>
-<span id="cb122-36"><a href="#cb122-36" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb122-37"><a href="#cb122-37" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">"Test Performance Comparison of Three SVM Models"</span></span>
-<span id="cb122-38"><a href="#cb122-38" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb118"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb118-1"><a href="#cb118-1" aria-hidden="true" tabindex="-1"></a>comparison_all <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb118-2"><a href="#cb118-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">Metric =</span> <span class="fu">c</span>(<span class="st">"Accuracy"</span>, <span class="st">"Sensitivity"</span>, <span class="st">"Specificity"</span>),</span>
+<span id="cb118-3"><a href="#cb118-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb118-4"><a href="#cb118-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Traditional =</span> <span class="fu">c</span>(</span>
+<span id="cb118-5"><a href="#cb118-5" aria-hidden="true" tabindex="-1"></a>    test_accuracy,</span>
+<span id="cb118-6"><a href="#cb118-6" aria-hidden="true" tabindex="-1"></a>    test_sensitivity,</span>
+<span id="cb118-7"><a href="#cb118-7" aria-hidden="true" tabindex="-1"></a>    test_specificity</span>
+<span id="cb118-8"><a href="#cb118-8" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb118-9"><a href="#cb118-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb118-10"><a href="#cb118-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">Semantic_Reduced =</span> <span class="fu">c</span>(</span>
+<span id="cb118-11"><a href="#cb118-11" aria-hidden="true" tabindex="-1"></a>    test_accuracy_embed,</span>
+<span id="cb118-12"><a href="#cb118-12" aria-hidden="true" tabindex="-1"></a>    test_sensitivity_embed,</span>
+<span id="cb118-13"><a href="#cb118-13" aria-hidden="true" tabindex="-1"></a>    test_specificity_embed</span>
+<span id="cb118-14"><a href="#cb118-14" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb118-15"><a href="#cb118-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb118-16"><a href="#cb118-16" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Previously obtained results without dimensionality reduction</span></span>
+<span id="cb118-17"><a href="#cb118-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">Semantic_Full =</span> <span class="fu">c</span>(</span>
+<span id="cb118-18"><a href="#cb118-18" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.8521185</span>,</span>
+<span id="cb118-19"><a href="#cb118-19" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.7756365</span>,</span>
+<span id="cb118-20"><a href="#cb118-20" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.9612731</span></span>
+<span id="cb118-21"><a href="#cb118-21" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb118-22"><a href="#cb118-22" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb118-23"><a href="#cb118-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb118-24"><a href="#cb118-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Format percentages</span></span>
+<span id="cb118-25"><a href="#cb118-25" aria-hidden="true" tabindex="-1"></a>comparison_all[<span class="sc">-</span><span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="fu">lapply</span>(</span>
+<span id="cb118-26"><a href="#cb118-26" aria-hidden="true" tabindex="-1"></a>  comparison_all[<span class="sc">-</span><span class="dv">1</span>],</span>
+<span id="cb118-27"><a href="#cb118-27" aria-hidden="true" tabindex="-1"></a>  <span class="cf">function</span>(x) <span class="fu">sprintf</span>(<span class="st">"%.2f%%"</span>, x <span class="sc">*</span> <span class="dv">100</span>)</span>
+<span id="cb118-28"><a href="#cb118-28" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb118-29"><a href="#cb118-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb118-30"><a href="#cb118-30" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb118-31"><a href="#cb118-31" aria-hidden="true" tabindex="-1"></a>  comparison_all,</span>
+<span id="cb118-32"><a href="#cb118-32" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(</span>
+<span id="cb118-33"><a href="#cb118-33" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Metric"</span>,</span>
+<span id="cb118-34"><a href="#cb118-34" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Traditional SVM"</span>,</span>
+<span id="cb118-35"><a href="#cb118-35" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Reduced Semantic SVM"</span>,</span>
+<span id="cb118-36"><a href="#cb118-36" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Full Semantic SVM"</span></span>
+<span id="cb118-37"><a href="#cb118-37" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb118-38"><a href="#cb118-38" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">"Test Performance Comparison of Three SVM Models"</span></span>
+<span id="cb118-39"><a href="#cb118-39" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Test Performance Comparison of Three SVM Models</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Metric</th>
+<th style="text-align: left;">Traditional SVM</th>
+<th style="text-align: left;">Reduced Semantic SVM</th>
+<th style="text-align: left;">Full Semantic SVM</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Accuracy</td>
+<td style="text-align: left;">86.90%</td>
+<td style="text-align: left;">84.92%</td>
+<td style="text-align: left;">85.21%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sensitivity</td>
+<td style="text-align: left;">80.87%</td>
+<td style="text-align: left;">77.31%</td>
+<td style="text-align: left;">77.56%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Specificity</td>
+<td style="text-align: left;">95.57%</td>
+<td style="text-align: left;">95.86%</td>
+<td style="text-align: left;">96.13%</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </section>
 <section id="interactive-visualization" class="level1">
 <h1>Interactive Visualization</h1>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb123"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb123-1"><a href="#cb123-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(leaflet)</span>
-<span id="cb123-2"><a href="#cb123-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(shiny)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb119"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb119-1"><a href="#cb119-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(leaflet)</span>
+<span id="cb119-2"><a href="#cb119-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(shiny)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb124"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb124-1"><a href="#cb124-1" aria-hidden="true" tabindex="-1"></a>fire_map <span class="ot">&lt;-</span> fire_data_new <span class="sc">|&gt;</span></span>
-<span id="cb124-2"><a href="#cb124-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(Latitude), <span class="sc">!</span><span class="fu">is.na</span>(Longitude))</span>
-<span id="cb124-3"><a href="#cb124-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb124-4"><a href="#cb124-4" aria-hidden="true" tabindex="-1"></a>pal <span class="ot">&lt;-</span> <span class="fu">colorFactor</span>(</span>
-<span id="cb124-5"><a href="#cb124-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette =</span> <span class="fu">c</span>(<span class="st">"red"</span>,<span class="st">"blue"</span>),</span>
-<span id="cb124-6"><a href="#cb124-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Damaged"</span>, <span class="st">"No Damage"</span>)</span>
-<span id="cb124-7"><a href="#cb124-7" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb124-8"><a href="#cb124-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb124-9"><a href="#cb124-9" aria-hidden="true" tabindex="-1"></a><span class="co">#user interface</span></span>
-<span id="cb124-10"><a href="#cb124-10" aria-hidden="true" tabindex="-1"></a>ui <span class="ot">&lt;-</span> <span class="fu">fluidPage</span>(</span>
-<span id="cb124-11"><a href="#cb124-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">titlePanel</span>(<span class="st">"California Fire Structure Damage"</span>),</span>
-<span id="cb124-12"><a href="#cb124-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sidebarLayout</span>(</span>
-<span id="cb124-13"><a href="#cb124-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sidebarPanel</span>(</span>
-<span id="cb124-14"><a href="#cb124-14" aria-hidden="true" tabindex="-1"></a>      <span class="fu">selectInput</span>(<span class="st">"roof"</span>, <span class="st">"Roof Construction"</span>,</span>
-<span id="cb124-15"><a href="#cb124-15" aria-hidden="true" tabindex="-1"></a>                  <span class="at">choices =</span> <span class="fu">c</span>(<span class="st">"All"</span>, <span class="fu">unique</span>(fire_map<span class="sc">$</span>X..Roof.Construction))),</span>
-<span id="cb124-16"><a href="#cb124-16" aria-hidden="true" tabindex="-1"></a>      <span class="fu">selectInput</span>(<span class="st">"eaves"</span>, <span class="st">"Eaves"</span>,</span>
-<span id="cb124-17"><a href="#cb124-17" aria-hidden="true" tabindex="-1"></a>                  <span class="at">choices =</span> <span class="fu">c</span>(<span class="st">"All"</span>, <span class="fu">unique</span>(fire_map<span class="sc">$</span>X..Eaves))),</span>
-<span id="cb124-18"><a href="#cb124-18" aria-hidden="true" tabindex="-1"></a>      <span class="fu">selectInput</span>(<span class="st">"siding"</span>, <span class="st">"Exterior Siding"</span>,</span>
-<span id="cb124-19"><a href="#cb124-19" aria-hidden="true" tabindex="-1"></a>                  <span class="at">choices =</span> <span class="fu">c</span>(<span class="st">"All"</span>, <span class="fu">unique</span>(fire_map<span class="sc">$</span>X..Exterior.Siding))),</span>
-<span id="cb124-20"><a href="#cb124-20" aria-hidden="true" tabindex="-1"></a>      <span class="fu">selectInput</span>(<span class="st">"window"</span>, <span class="st">"Window Pane"</span>,</span>
-<span id="cb124-21"><a href="#cb124-21" aria-hidden="true" tabindex="-1"></a>                  <span class="at">choices =</span> <span class="fu">c</span>(<span class="st">"All"</span>, <span class="fu">unique</span>(fire_map<span class="sc">$</span>X..Window.Pane))),</span>
-<span id="cb124-22"><a href="#cb124-22" aria-hidden="true" tabindex="-1"></a>      <span class="fu">selectInput</span>(<span class="st">"grade"</span>, <span class="st">"Deck Porch on Grade"</span>,</span>
-<span id="cb124-23"><a href="#cb124-23" aria-hidden="true" tabindex="-1"></a>                  <span class="at">choices =</span> <span class="fu">c</span>(<span class="st">"All"</span>, <span class="fu">unique</span>(fire_map<span class="sc">$</span>X..Deck.Porch.On.Grade))),</span>
-<span id="cb124-24"><a href="#cb124-24" aria-hidden="true" tabindex="-1"></a>      <span class="fu">selectInput</span>(<span class="st">"elevated"</span>, <span class="st">"Deck Porch Elevated"</span>, </span>
-<span id="cb124-25"><a href="#cb124-25" aria-hidden="true" tabindex="-1"></a>                  <span class="at">choices =</span> <span class="fu">c</span>(<span class="st">"All"</span>, <span class="fu">unique</span>(fire_map<span class="sc">$</span>X..Deck.Porch.Elevated))),</span>
-<span id="cb124-26"><a href="#cb124-26" aria-hidden="true" tabindex="-1"></a>      <span class="fu">selectInput</span>(<span class="st">"cover"</span>, <span class="st">"Patio Cover Carport Attached to Strucure"</span>,</span>
-<span id="cb124-27"><a href="#cb124-27" aria-hidden="true" tabindex="-1"></a>                  <span class="at">choices =</span> <span class="fu">c</span>(<span class="st">"All"</span>, <span class="fu">unique</span>(fire_map<span class="sc">$</span>X..Patio.Cover.Carport.Attached.to.Structure))),</span>
-<span id="cb124-28"><a href="#cb124-28" aria-hidden="true" tabindex="-1"></a>      <span class="fu">selectInput</span>(<span class="st">"fence"</span>, <span class="st">"Fence Attached to Strucutre"</span>,</span>
-<span id="cb124-29"><a href="#cb124-29" aria-hidden="true" tabindex="-1"></a>                  <span class="at">choices =</span> <span class="fu">c</span>(<span class="st">"All"</span>, <span class="fu">unique</span>(fire_map<span class="sc">$</span>X..Fence.Attached.to.Structure)))</span>
-<span id="cb124-30"><a href="#cb124-30" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb124-31"><a href="#cb124-31" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mainPanel</span>(<span class="fu">leafletOutput</span>(<span class="st">"map"</span>, <span class="at">height =</span> <span class="dv">600</span>))</span>
-<span id="cb124-32"><a href="#cb124-32" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb124-33"><a href="#cb124-33" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb124-34"><a href="#cb124-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb124-35"><a href="#cb124-35" aria-hidden="true" tabindex="-1"></a><span class="co">#creating server</span></span>
-<span id="cb124-36"><a href="#cb124-36" aria-hidden="true" tabindex="-1"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output) {</span>
-<span id="cb124-37"><a href="#cb124-37" aria-hidden="true" tabindex="-1"></a>  output<span class="sc">$</span>map <span class="ot">&lt;-</span> <span class="fu">renderLeaflet</span>({</span>
-<span id="cb124-38"><a href="#cb124-38" aria-hidden="true" tabindex="-1"></a>    data <span class="ot">&lt;-</span> fire_map</span>
-<span id="cb124-39"><a href="#cb124-39" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb124-40"><a href="#cb124-40" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (input<span class="sc">$</span>roof <span class="sc">!=</span> <span class="st">"All"</span>){</span>
-<span id="cb124-41"><a href="#cb124-41" aria-hidden="true" tabindex="-1"></a>      data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
-<span id="cb124-42"><a href="#cb124-42" aria-hidden="true" tabindex="-1"></a>        <span class="fu">filter</span>(X..Roof.Construction <span class="sc">==</span> input<span class="sc">$</span>roof)</span>
-<span id="cb124-43"><a href="#cb124-43" aria-hidden="true" tabindex="-1"></a>    }</span>
-<span id="cb124-44"><a href="#cb124-44" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb124-45"><a href="#cb124-45" aria-hidden="true" tabindex="-1"></a>     <span class="cf">if</span> (input<span class="sc">$</span>eaves <span class="sc">!=</span> <span class="st">"All"</span>){</span>
-<span id="cb124-46"><a href="#cb124-46" aria-hidden="true" tabindex="-1"></a>      data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
-<span id="cb124-47"><a href="#cb124-47" aria-hidden="true" tabindex="-1"></a>        <span class="fu">filter</span>(X..Eaves <span class="sc">==</span> input<span class="sc">$</span>eaves)</span>
-<span id="cb124-48"><a href="#cb124-48" aria-hidden="true" tabindex="-1"></a>     }</span>
-<span id="cb124-49"><a href="#cb124-49" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb124-50"><a href="#cb124-50" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (input<span class="sc">$</span>siding <span class="sc">!=</span> <span class="st">"All"</span>){</span>
-<span id="cb124-51"><a href="#cb124-51" aria-hidden="true" tabindex="-1"></a>      data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
-<span id="cb124-52"><a href="#cb124-52" aria-hidden="true" tabindex="-1"></a>        <span class="fu">filter</span>(X..Exterior.Siding <span class="sc">==</span> input<span class="sc">$</span>siding)</span>
-<span id="cb124-53"><a href="#cb124-53" aria-hidden="true" tabindex="-1"></a>      }</span>
-<span id="cb124-54"><a href="#cb124-54" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (input<span class="sc">$</span>window <span class="sc">!=</span> <span class="st">"All"</span>){</span>
-<span id="cb124-55"><a href="#cb124-55" aria-hidden="true" tabindex="-1"></a>      data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
-<span id="cb124-56"><a href="#cb124-56" aria-hidden="true" tabindex="-1"></a>        <span class="fu">filter</span>(X..Window.Pane <span class="sc">==</span> input<span class="sc">$</span>window)</span>
-<span id="cb124-57"><a href="#cb124-57" aria-hidden="true" tabindex="-1"></a>      }</span>
-<span id="cb124-58"><a href="#cb124-58" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb124-59"><a href="#cb124-59" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (input<span class="sc">$</span>grade <span class="sc">!=</span> <span class="st">"All"</span>){</span>
-<span id="cb124-60"><a href="#cb124-60" aria-hidden="true" tabindex="-1"></a>      data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
-<span id="cb124-61"><a href="#cb124-61" aria-hidden="true" tabindex="-1"></a>        <span class="fu">filter</span>(X..Deck.Porch.On.Grade <span class="sc">==</span> input<span class="sc">$</span>grade)</span>
-<span id="cb124-62"><a href="#cb124-62" aria-hidden="true" tabindex="-1"></a>      }</span>
-<span id="cb124-63"><a href="#cb124-63" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb124-64"><a href="#cb124-64" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (input<span class="sc">$</span>elevated <span class="sc">!=</span> <span class="st">"All"</span>){</span>
-<span id="cb124-65"><a href="#cb124-65" aria-hidden="true" tabindex="-1"></a>      data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
-<span id="cb124-66"><a href="#cb124-66" aria-hidden="true" tabindex="-1"></a>        <span class="fu">filter</span>(X..Deck.Porch.Elevated <span class="sc">==</span> input<span class="sc">$</span>elevated)</span>
-<span id="cb124-67"><a href="#cb124-67" aria-hidden="true" tabindex="-1"></a>      }</span>
-<span id="cb124-68"><a href="#cb124-68" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb124-69"><a href="#cb124-69" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (input<span class="sc">$</span>cover <span class="sc">!=</span> <span class="st">"All"</span>){</span>
-<span id="cb124-70"><a href="#cb124-70" aria-hidden="true" tabindex="-1"></a>      data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
-<span id="cb124-71"><a href="#cb124-71" aria-hidden="true" tabindex="-1"></a>        <span class="fu">filter</span>(X..Patio.Cover.Carport.Attached.to.Structure <span class="sc">==</span> input<span class="sc">$</span>cover)</span>
-<span id="cb124-72"><a href="#cb124-72" aria-hidden="true" tabindex="-1"></a>      }</span>
-<span id="cb124-73"><a href="#cb124-73" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb124-74"><a href="#cb124-74" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (input<span class="sc">$</span>fence <span class="sc">!=</span> <span class="st">"All"</span>){</span>
-<span id="cb124-75"><a href="#cb124-75" aria-hidden="true" tabindex="-1"></a>      data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
-<span id="cb124-76"><a href="#cb124-76" aria-hidden="true" tabindex="-1"></a>        <span class="fu">filter</span>(X..Fence.Attached.to.Structure <span class="sc">==</span> input<span class="sc">$</span>fence)</span>
-<span id="cb124-77"><a href="#cb124-77" aria-hidden="true" tabindex="-1"></a>      }</span>
-<span id="cb124-78"><a href="#cb124-78" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb124-79"><a href="#cb124-79" aria-hidden="true" tabindex="-1"></a>    <span class="fu">leaflet</span>(data) <span class="sc">|&gt;</span></span>
-<span id="cb124-80"><a href="#cb124-80" aria-hidden="true" tabindex="-1"></a>      <span class="fu">addTiles</span>() <span class="sc">|&gt;</span></span>
-<span id="cb124-81"><a href="#cb124-81" aria-hidden="true" tabindex="-1"></a>      <span class="fu">setView</span>(<span class="at">lng =</span> <span class="sc">-</span><span class="fl">119.5</span>, <span class="at">lat =</span> <span class="dv">37</span>, <span class="at">zoom =</span> <span class="dv">6</span>) <span class="sc">|&gt;</span></span>
-<span id="cb124-82"><a href="#cb124-82" aria-hidden="true" tabindex="-1"></a>      <span class="fu">addCircleMarkers</span>(</span>
-<span id="cb124-83"><a href="#cb124-83" aria-hidden="true" tabindex="-1"></a>        <span class="at">lng =</span> <span class="sc">~</span>data<span class="sc">$</span>Longitude,</span>
-<span id="cb124-84"><a href="#cb124-84" aria-hidden="true" tabindex="-1"></a>        <span class="at">lat =</span> <span class="sc">~</span>data<span class="sc">$</span>Latitude,</span>
-<span id="cb124-85"><a href="#cb124-85" aria-hidden="true" tabindex="-1"></a>        <span class="at">radius =</span> <span class="dv">3</span>,</span>
-<span id="cb124-86"><a href="#cb124-86" aria-hidden="true" tabindex="-1"></a>        <span class="at">popup =</span> <span class="sc">~</span>data<span class="sc">$</span>binary_damage,</span>
-<span id="cb124-87"><a href="#cb124-87" aria-hidden="true" tabindex="-1"></a>        <span class="at">color =</span> <span class="sc">~</span><span class="fu">pal</span>(data<span class="sc">$</span>binary_damage)</span>
-<span id="cb124-88"><a href="#cb124-88" aria-hidden="true" tabindex="-1"></a>      ) <span class="sc">|&gt;</span></span>
-<span id="cb124-89"><a href="#cb124-89" aria-hidden="true" tabindex="-1"></a>      <span class="fu">addLegend</span>(</span>
-<span id="cb124-90"><a href="#cb124-90" aria-hidden="true" tabindex="-1"></a>        <span class="at">pal =</span> pal,</span>
-<span id="cb124-91"><a href="#cb124-91" aria-hidden="true" tabindex="-1"></a>        <span class="at">values =</span> data<span class="sc">$</span>binary_damage, </span>
-<span id="cb124-92"><a href="#cb124-92" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Type of Damage"</span></span>
-<span id="cb124-93"><a href="#cb124-93" aria-hidden="true" tabindex="-1"></a>      )</span>
-<span id="cb124-94"><a href="#cb124-94" aria-hidden="true" tabindex="-1"></a>  })</span>
-<span id="cb124-95"><a href="#cb124-95" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb124-96"><a href="#cb124-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb124-97"><a href="#cb124-97" aria-hidden="true" tabindex="-1"></a><span class="co">#running shiny</span></span>
-<span id="cb124-98"><a href="#cb124-98" aria-hidden="true" tabindex="-1"></a><span class="fu">shinyApp</span>(<span class="at">ui =</span> ui, <span class="at">server =</span> server)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb120"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb120-1"><a href="#cb120-1" aria-hidden="true" tabindex="-1"></a>fire_map <span class="ot">&lt;-</span> fire_data_new <span class="sc">|&gt;</span></span>
+<span id="cb120-2"><a href="#cb120-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(Latitude), <span class="sc">!</span><span class="fu">is.na</span>(Longitude))</span>
+<span id="cb120-3"><a href="#cb120-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb120-4"><a href="#cb120-4" aria-hidden="true" tabindex="-1"></a>pal <span class="ot">&lt;-</span> <span class="fu">colorFactor</span>(</span>
+<span id="cb120-5"><a href="#cb120-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette =</span> <span class="fu">c</span>(<span class="st">"red"</span>,<span class="st">"blue"</span>),</span>
+<span id="cb120-6"><a href="#cb120-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Damaged"</span>, <span class="st">"No Damage"</span>)</span>
+<span id="cb120-7"><a href="#cb120-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb120-8"><a href="#cb120-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb120-9"><a href="#cb120-9" aria-hidden="true" tabindex="-1"></a><span class="co">#user interface</span></span>
+<span id="cb120-10"><a href="#cb120-10" aria-hidden="true" tabindex="-1"></a>ui <span class="ot">&lt;-</span> <span class="fu">fluidPage</span>(</span>
+<span id="cb120-11"><a href="#cb120-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">titlePanel</span>(<span class="st">"California Fire Structure Damage"</span>),</span>
+<span id="cb120-12"><a href="#cb120-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sidebarLayout</span>(</span>
+<span id="cb120-13"><a href="#cb120-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sidebarPanel</span>(</span>
+<span id="cb120-14"><a href="#cb120-14" aria-hidden="true" tabindex="-1"></a>      <span class="fu">selectInput</span>(<span class="st">"roof"</span>, <span class="st">"Roof Construction"</span>,</span>
+<span id="cb120-15"><a href="#cb120-15" aria-hidden="true" tabindex="-1"></a>                  <span class="at">choices =</span> <span class="fu">c</span>(<span class="st">"All"</span>, <span class="fu">unique</span>(fire_map<span class="sc">$</span>X..Roof.Construction))),</span>
+<span id="cb120-16"><a href="#cb120-16" aria-hidden="true" tabindex="-1"></a>      <span class="fu">selectInput</span>(<span class="st">"eaves"</span>, <span class="st">"Eaves"</span>,</span>
+<span id="cb120-17"><a href="#cb120-17" aria-hidden="true" tabindex="-1"></a>                  <span class="at">choices =</span> <span class="fu">c</span>(<span class="st">"All"</span>, <span class="fu">unique</span>(fire_map<span class="sc">$</span>X..Eaves))),</span>
+<span id="cb120-18"><a href="#cb120-18" aria-hidden="true" tabindex="-1"></a>      <span class="fu">selectInput</span>(<span class="st">"siding"</span>, <span class="st">"Exterior Siding"</span>,</span>
+<span id="cb120-19"><a href="#cb120-19" aria-hidden="true" tabindex="-1"></a>                  <span class="at">choices =</span> <span class="fu">c</span>(<span class="st">"All"</span>, <span class="fu">unique</span>(fire_map<span class="sc">$</span>X..Exterior.Siding))),</span>
+<span id="cb120-20"><a href="#cb120-20" aria-hidden="true" tabindex="-1"></a>      <span class="fu">selectInput</span>(<span class="st">"window"</span>, <span class="st">"Window Pane"</span>,</span>
+<span id="cb120-21"><a href="#cb120-21" aria-hidden="true" tabindex="-1"></a>                  <span class="at">choices =</span> <span class="fu">c</span>(<span class="st">"All"</span>, <span class="fu">unique</span>(fire_map<span class="sc">$</span>X..Window.Pane))),</span>
+<span id="cb120-22"><a href="#cb120-22" aria-hidden="true" tabindex="-1"></a>      <span class="fu">selectInput</span>(<span class="st">"grade"</span>, <span class="st">"Deck Porch on Grade"</span>,</span>
+<span id="cb120-23"><a href="#cb120-23" aria-hidden="true" tabindex="-1"></a>                  <span class="at">choices =</span> <span class="fu">c</span>(<span class="st">"All"</span>, <span class="fu">unique</span>(fire_map<span class="sc">$</span>X..Deck.Porch.On.Grade))),</span>
+<span id="cb120-24"><a href="#cb120-24" aria-hidden="true" tabindex="-1"></a>      <span class="fu">selectInput</span>(<span class="st">"elevated"</span>, <span class="st">"Deck Porch Elevated"</span>, </span>
+<span id="cb120-25"><a href="#cb120-25" aria-hidden="true" tabindex="-1"></a>                  <span class="at">choices =</span> <span class="fu">c</span>(<span class="st">"All"</span>, <span class="fu">unique</span>(fire_map<span class="sc">$</span>X..Deck.Porch.Elevated))),</span>
+<span id="cb120-26"><a href="#cb120-26" aria-hidden="true" tabindex="-1"></a>      <span class="fu">selectInput</span>(<span class="st">"cover"</span>, <span class="st">"Patio Cover Carport Attached to Strucure"</span>,</span>
+<span id="cb120-27"><a href="#cb120-27" aria-hidden="true" tabindex="-1"></a>                  <span class="at">choices =</span> <span class="fu">c</span>(<span class="st">"All"</span>, <span class="fu">unique</span>(fire_map<span class="sc">$</span>X..Patio.Cover.Carport.Attached.to.Structure))),</span>
+<span id="cb120-28"><a href="#cb120-28" aria-hidden="true" tabindex="-1"></a>      <span class="fu">selectInput</span>(<span class="st">"fence"</span>, <span class="st">"Fence Attached to Strucutre"</span>,</span>
+<span id="cb120-29"><a href="#cb120-29" aria-hidden="true" tabindex="-1"></a>                  <span class="at">choices =</span> <span class="fu">c</span>(<span class="st">"All"</span>, <span class="fu">unique</span>(fire_map<span class="sc">$</span>X..Fence.Attached.to.Structure)))</span>
+<span id="cb120-30"><a href="#cb120-30" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb120-31"><a href="#cb120-31" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mainPanel</span>(<span class="fu">leafletOutput</span>(<span class="st">"map"</span>, <span class="at">height =</span> <span class="dv">600</span>))</span>
+<span id="cb120-32"><a href="#cb120-32" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb120-33"><a href="#cb120-33" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb120-34"><a href="#cb120-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb120-35"><a href="#cb120-35" aria-hidden="true" tabindex="-1"></a><span class="co">#creating server</span></span>
+<span id="cb120-36"><a href="#cb120-36" aria-hidden="true" tabindex="-1"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output) {</span>
+<span id="cb120-37"><a href="#cb120-37" aria-hidden="true" tabindex="-1"></a>  output<span class="sc">$</span>map <span class="ot">&lt;-</span> <span class="fu">renderLeaflet</span>({</span>
+<span id="cb120-38"><a href="#cb120-38" aria-hidden="true" tabindex="-1"></a>    data <span class="ot">&lt;-</span> fire_map</span>
+<span id="cb120-39"><a href="#cb120-39" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb120-40"><a href="#cb120-40" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (input<span class="sc">$</span>roof <span class="sc">!=</span> <span class="st">"All"</span>){</span>
+<span id="cb120-41"><a href="#cb120-41" aria-hidden="true" tabindex="-1"></a>      data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
+<span id="cb120-42"><a href="#cb120-42" aria-hidden="true" tabindex="-1"></a>        <span class="fu">filter</span>(X..Roof.Construction <span class="sc">==</span> input<span class="sc">$</span>roof)</span>
+<span id="cb120-43"><a href="#cb120-43" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb120-44"><a href="#cb120-44" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb120-45"><a href="#cb120-45" aria-hidden="true" tabindex="-1"></a>     <span class="cf">if</span> (input<span class="sc">$</span>eaves <span class="sc">!=</span> <span class="st">"All"</span>){</span>
+<span id="cb120-46"><a href="#cb120-46" aria-hidden="true" tabindex="-1"></a>      data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
+<span id="cb120-47"><a href="#cb120-47" aria-hidden="true" tabindex="-1"></a>        <span class="fu">filter</span>(X..Eaves <span class="sc">==</span> input<span class="sc">$</span>eaves)</span>
+<span id="cb120-48"><a href="#cb120-48" aria-hidden="true" tabindex="-1"></a>     }</span>
+<span id="cb120-49"><a href="#cb120-49" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb120-50"><a href="#cb120-50" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (input<span class="sc">$</span>siding <span class="sc">!=</span> <span class="st">"All"</span>){</span>
+<span id="cb120-51"><a href="#cb120-51" aria-hidden="true" tabindex="-1"></a>      data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
+<span id="cb120-52"><a href="#cb120-52" aria-hidden="true" tabindex="-1"></a>        <span class="fu">filter</span>(X..Exterior.Siding <span class="sc">==</span> input<span class="sc">$</span>siding)</span>
+<span id="cb120-53"><a href="#cb120-53" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb120-54"><a href="#cb120-54" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (input<span class="sc">$</span>window <span class="sc">!=</span> <span class="st">"All"</span>){</span>
+<span id="cb120-55"><a href="#cb120-55" aria-hidden="true" tabindex="-1"></a>      data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
+<span id="cb120-56"><a href="#cb120-56" aria-hidden="true" tabindex="-1"></a>        <span class="fu">filter</span>(X..Window.Pane <span class="sc">==</span> input<span class="sc">$</span>window)</span>
+<span id="cb120-57"><a href="#cb120-57" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb120-58"><a href="#cb120-58" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb120-59"><a href="#cb120-59" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (input<span class="sc">$</span>grade <span class="sc">!=</span> <span class="st">"All"</span>){</span>
+<span id="cb120-60"><a href="#cb120-60" aria-hidden="true" tabindex="-1"></a>      data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
+<span id="cb120-61"><a href="#cb120-61" aria-hidden="true" tabindex="-1"></a>        <span class="fu">filter</span>(X..Deck.Porch.On.Grade <span class="sc">==</span> input<span class="sc">$</span>grade)</span>
+<span id="cb120-62"><a href="#cb120-62" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb120-63"><a href="#cb120-63" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb120-64"><a href="#cb120-64" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (input<span class="sc">$</span>elevated <span class="sc">!=</span> <span class="st">"All"</span>){</span>
+<span id="cb120-65"><a href="#cb120-65" aria-hidden="true" tabindex="-1"></a>      data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
+<span id="cb120-66"><a href="#cb120-66" aria-hidden="true" tabindex="-1"></a>        <span class="fu">filter</span>(X..Deck.Porch.Elevated <span class="sc">==</span> input<span class="sc">$</span>elevated)</span>
+<span id="cb120-67"><a href="#cb120-67" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb120-68"><a href="#cb120-68" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb120-69"><a href="#cb120-69" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (input<span class="sc">$</span>cover <span class="sc">!=</span> <span class="st">"All"</span>){</span>
+<span id="cb120-70"><a href="#cb120-70" aria-hidden="true" tabindex="-1"></a>      data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
+<span id="cb120-71"><a href="#cb120-71" aria-hidden="true" tabindex="-1"></a>        <span class="fu">filter</span>(X..Patio.Cover.Carport.Attached.to.Structure <span class="sc">==</span> input<span class="sc">$</span>cover)</span>
+<span id="cb120-72"><a href="#cb120-72" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb120-73"><a href="#cb120-73" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb120-74"><a href="#cb120-74" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (input<span class="sc">$</span>fence <span class="sc">!=</span> <span class="st">"All"</span>){</span>
+<span id="cb120-75"><a href="#cb120-75" aria-hidden="true" tabindex="-1"></a>      data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
+<span id="cb120-76"><a href="#cb120-76" aria-hidden="true" tabindex="-1"></a>        <span class="fu">filter</span>(X..Fence.Attached.to.Structure <span class="sc">==</span> input<span class="sc">$</span>fence)</span>
+<span id="cb120-77"><a href="#cb120-77" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb120-78"><a href="#cb120-78" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb120-79"><a href="#cb120-79" aria-hidden="true" tabindex="-1"></a>    <span class="fu">leaflet</span>(data) <span class="sc">|&gt;</span></span>
+<span id="cb120-80"><a href="#cb120-80" aria-hidden="true" tabindex="-1"></a>      <span class="fu">addTiles</span>() <span class="sc">|&gt;</span></span>
+<span id="cb120-81"><a href="#cb120-81" aria-hidden="true" tabindex="-1"></a>      <span class="fu">setView</span>(<span class="at">lng =</span> <span class="sc">-</span><span class="fl">119.5</span>, <span class="at">lat =</span> <span class="dv">37</span>, <span class="at">zoom =</span> <span class="dv">6</span>) <span class="sc">|&gt;</span></span>
+<span id="cb120-82"><a href="#cb120-82" aria-hidden="true" tabindex="-1"></a>      <span class="fu">addCircleMarkers</span>(</span>
+<span id="cb120-83"><a href="#cb120-83" aria-hidden="true" tabindex="-1"></a>        <span class="at">lng =</span> <span class="sc">~</span>data<span class="sc">$</span>Longitude,</span>
+<span id="cb120-84"><a href="#cb120-84" aria-hidden="true" tabindex="-1"></a>        <span class="at">lat =</span> <span class="sc">~</span>data<span class="sc">$</span>Latitude,</span>
+<span id="cb120-85"><a href="#cb120-85" aria-hidden="true" tabindex="-1"></a>        <span class="at">radius =</span> <span class="dv">3</span>,</span>
+<span id="cb120-86"><a href="#cb120-86" aria-hidden="true" tabindex="-1"></a>        <span class="at">popup =</span> <span class="sc">~</span>data<span class="sc">$</span>binary_damage,</span>
+<span id="cb120-87"><a href="#cb120-87" aria-hidden="true" tabindex="-1"></a>        <span class="at">color =</span> <span class="sc">~</span><span class="fu">pal</span>(data<span class="sc">$</span>binary_damage)</span>
+<span id="cb120-88"><a href="#cb120-88" aria-hidden="true" tabindex="-1"></a>      ) <span class="sc">|&gt;</span></span>
+<span id="cb120-89"><a href="#cb120-89" aria-hidden="true" tabindex="-1"></a>      <span class="fu">addLegend</span>(</span>
+<span id="cb120-90"><a href="#cb120-90" aria-hidden="true" tabindex="-1"></a>        <span class="at">pal =</span> pal,</span>
+<span id="cb120-91"><a href="#cb120-91" aria-hidden="true" tabindex="-1"></a>        <span class="at">values =</span> data<span class="sc">$</span>binary_damage, </span>
+<span id="cb120-92"><a href="#cb120-92" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Type of Damage"</span></span>
+<span id="cb120-93"><a href="#cb120-93" aria-hidden="true" tabindex="-1"></a>      )</span>
+<span id="cb120-94"><a href="#cb120-94" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb120-95"><a href="#cb120-95" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb120-96"><a href="#cb120-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb120-97"><a href="#cb120-97" aria-hidden="true" tabindex="-1"></a><span class="co">#running shiny</span></span>
+<span id="cb120-98"><a href="#cb120-98" aria-hidden="true" tabindex="-1"></a><span class="fu">shinyApp</span>(<span class="at">ui =</span> ui, <span class="at">server =</span> server)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <p></p><div style="width: 100% ; height: 400px ; text-align: center; box-sizing: border-box; -moz-box-sizing: border-box; -webkit-box-sizing: border-box;" class="muted well">Shiny applications not supported in static R Markdown documents</div><p></p>
 </div>
 </div>
 <p>Using R’s Leaflet and Shiny, we built an interactive map of California where you can filter through the predictor variables we used and see where the damaged and not damaged structures are. The interface is pretty easy to understand. We are first shown a map with all points from the data set with available coordinates. Then, we have a side panel with each of the predictors we used in our models. Some of the structural type predictors are roof construction or fence attached. With each predictor, there is a drop down bar that lets you filter through the structural type. We think this interactive map might be useful because you can mix different structures to see how common it is to have those combinations, or if any structures sharing such combinations have a history of being damaged by fire.</p>
+</section>
+<section id="conclusions-and-limitations" class="level1">
+<h1>Conclusions and Limitations</h1>
+<p>Our results demonstrate that machine learning models can use structural characteristics to predict residential wildfire damage with relatively high accuracy. The traditional linear SVM achieved the highest overall test accuracy of 86.80%, compared to 86.11% for the Random Forest and 85.22% for the reduced semantic embedding SVM. Although the Random Forest was slightly more sensitive in identifying damaged properties (81.02%), the traditional SVM demonstrated the highest specificity (95.66%). These results suggest that a relatively simple linear classification model can perform comparably to more complex approaches when predicting wildfire damage using categorical structural characteristics.</p>
+<p>The Random Forest variable importance analysis identified exterior siding, eaves, and roof construction as the most informative predictors of structural damage. This suggests that characteristics of a building’s exterior may provide particularly useful information when assessing residential wildfire resilience. However, importantly, variable importance reflects predictive associations rather than causal relationships, and further research would be necessary to determine whether modifying these characteristics directly reduces wildfire damage.</p>
+<p>Our semantic embedding extension did not meaningfully improve predictive performance. Despite incorporating contextual relationships between building materials and structural characteristics, both semantic embedding SVMs performed worse than the traditional SVM. This suggests that linguistic similarity learned by pretrained language models does not necessarily capture the physical properties and fire-resistant characteristics most relevant to wildfire damage prediction. Overall, our findings demonstrate that structural characteristics alone provide meaningful predictive information, but more complex representations do not necessarily translate into better classification performance.</p>
+<p>There are several limitations to our analysis. First, our models only incorporated nine structural characteristics and did not account for other environmental and fire-related factors, including fire intensity, wind conditions, surrounding vegetation, etc. These variables may influence whether a structure survives a wildfire and could improve predictive performance if incorporated into future models. Second, our analysis relies on the CAL FIRE DINS dataset, which represents structures inspected within California’s State Responsibility Area and may contain incomplete or biased observations. Additionally, our findings may not generalize to regions with different climates, building practices, and wildfire conditions.</p>
+<p>Ultimately, our analysis highlights the potential of machine learning as a tool for identifying structural characteristics associated with residential wildfire resilience. Although our models cannot establish causation or fully account for the complexity of wildfire behavior, they provide insight into which building characteristics are most informative when predicting structural damage. Future research incorporating environmental conditions, additional geographic regions, and more comprehensive building characteristics could improve predictive performance and help inform more effective wildfire-resistant construction practices and building regulations.</p>
 </section>
 
 </main>

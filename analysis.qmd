@@ -1,10 +1,10 @@
 ---
-title: "Is Your House Fire-Resiliant? A Machine Learning Approach to Predicting Residential Wildfire Resilience"
+title: "Is Your House Fire-Resilient? A Machine Learning Approach to Predicting Residential Wildfire Resilience"
 format: html
 author: Veronica De Leon, Ryan Mooney, Amber Feng
 ---
 
-# Data Selection and Research Question (testing if i can push)
+# Data Selection and Research Question
 
 From January 7 to 31, 2025, 14 destructive wildfires affected the Los Angeles metropolitan area and San Diego County in California, United States. The wildfires killed at least 31 people, forced more than 200,000 to evacuate, destroyed around 20,000 homes and structures, and burned more than 57,529 acres. However, while some houses were completely destroyed, others in the same neighborhoods remained largely intact.
 
@@ -1156,4 +1156,13 @@ shinyApp(ui = ui, server = server)
 
 Using R's Leaflet and Shiny, we built an interactive map of California where you can filter through the predictor variables we used and see where the damaged and not damaged structures are. The interface is pretty easy to understand. We are first shown a map with all points from the data set with available coordinates. Then, we have a side panel with each of the predictors we used in our models. Some of the structural type predictors are roof construction or fence attached. With each predictor, there is a drop down bar that lets you filter through the structural type. We think this interactive map might be useful because you can mix different structures to see how common it is to have those combinations, or if any structures sharing such combinations have a history of being damaged by fire. 
 
+# Conclusions and Limitations
+Our results demonstrate that machine learning models can use structural characteristics to predict residential wildfire damage with relatively high accuracy. The traditional linear SVM achieved the highest overall test accuracy of 86.80%, compared to 86.11% for the Random Forest and 85.22% for the reduced semantic embedding SVM. Although the Random Forest was slightly more sensitive in identifying damaged properties (81.02%), the traditional SVM demonstrated the highest specificity (95.66%). These results suggest that a relatively simple linear classification model can perform comparably to more complex approaches when predicting wildfire damage using categorical structural characteristics.
 
+The Random Forest variable importance analysis identified exterior siding, eaves, and roof construction as the most informative predictors of structural damage. This suggests that characteristics of a building's exterior may provide particularly useful information when assessing residential wildfire resilience. However, importantly, variable importance reflects predictive associations rather than causal relationships, and further research would be necessary to determine whether modifying these characteristics directly reduces wildfire damage.
+
+Our semantic embedding extension did not meaningfully improve predictive performance. Despite incorporating contextual relationships between building materials and structural characteristics, both semantic embedding SVMs performed worse than the traditional SVM. This suggests that linguistic similarity learned by pretrained language models does not necessarily capture the physical properties and fire-resistant characteristics most relevant to wildfire damage prediction. Overall, our findings demonstrate that structural characteristics alone provide meaningful predictive information, but more complex representations do not necessarily translate into better classification performance.
+
+There are several limitations to our analysis. First, our models only incorporated nine structural characteristics and did not account for other environmental and fire-related factors, including fire intensity, wind conditions, surrounding vegetation, etc. These variables may influence whether a structure survives a wildfire and could improve predictive performance if incorporated into future models. Second, our analysis relies on the CAL FIRE DINS dataset, which represents structures inspected within California's State Responsibility Area and may contain incomplete or biased observations. Additionally, our findings may not generalize to regions with different climates, building practices, and wildfire conditions.
+
+Ultimately, our analysis highlights the potential of machine learning as a tool for identifying structural characteristics associated with residential wildfire resilience. Although our models cannot establish causation or fully account for the complexity of wildfire behavior, they provide insight into which building characteristics are most informative when predicting structural damage. Future research incorporating environmental conditions, additional geographic regions, and more comprehensive building characteristics could improve predictive performance and help inform more effective wildfire-resistant construction practices and building regulations.
