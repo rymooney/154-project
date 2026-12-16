@@ -1,10 +1,10 @@
 ---
-title: "Is Your House Fire-Resiliant? A Machine Learning Approach to Predicting Residential Wildfire Resilience"
+title: "Is Your House Fire-Resilient? A Machine Learning Approach to Predicting Residential Wildfire Resilience"
 format: html
 author: Veronica De Leon, Ryan Mooney, Amber Feng
 ---
 
-# Data Selection and Research Question (testing if i can push)
+# Data Selection and Research Question
 
 From January 7 to 31, 2025, 14 destructive wildfires affected the Los Angeles metropolitan area and San Diego County in California, United States. The wildfires killed at least 31 people, forced more than 200,000 to evacuate, destroyed around 20,000 homes and structures, and burned more than 57,529 acres. However, while some houses were completely destroyed, others in the same neighborhoods remained largely intact.
 
@@ -325,6 +325,7 @@ Because all nine predictors are categorical, we first converted them into numeri
 We encoded the response variable numerically, assigning 1 to No Damage and 2 to Damaged. We used the LiblineaR package to fit a linear SVM, specifying a cost parameter of 1. We selected this package because it is designed to handle large datasets. The cost parameter controls the trade-off between maximizing the classification margin and penalizing observations that are incorrectly classified or fall within the margin. A linear kernel was selected to provide a computationally efficient approach for fitting the model to our relatively large dataset.
 
 ```{r}
+#| cache: true
 library(LiblineaR)
 set.seed(47)
 predictors <- c(
@@ -376,6 +377,7 @@ Accuracy measures the proportion of all observations that were correctly classif
 We first evaluated the model using the test dataset, which was not used during model training. We generated predictions and compared them with the actual damage classifications to construct a confusion matrix. We then calculated accuracy, sensitivity, and specificity.
 
 ```{r}
+#| cache: true
 # Predict test outcomes
 test_predictions <- predict(svm_model, x_test)$predictions
 
@@ -418,6 +420,7 @@ test_specificity
 
 Next, we evaluated the model on the training dataset to compare its performance with the test results. Comparing training and test performance helps us identify potential signs of overfitting or underfitting. Overfitting may occur when a model performs substantially better on the training data than on the test data, suggesting that it has learned patterns specific to the training observations that do not generalize well. Conversely, similarly low performance across both datasets may indicate that the model is underfitting and failing to capture important patterns in the data.
 ```{r}
+#| cache: true
 # Predict training outcomes
 train_predictions <- predict(svm_model, x_train)$predictions
 
@@ -498,6 +501,7 @@ A Random Forest is an ensemble classification method that combines predictions f
 Unlike the linear SVM, a Random Forest can capture nonlinear relationships and interactions between structural characteristics. It can also estimate variable importance, helping identify which building features are most informative for predicting wildfire damage. This gives a useful comparison between a linear classification boundary and a more flexible, tree-based approach.
 
 ```{r}
+#| cache: true
 library(randomForest)
 
 # Define predictors (already defined above in your SVM section)
@@ -582,6 +586,7 @@ print(rf_model)
 ```
 Test performance:
 ```{r}
+#| cache: true
 # Predict test outcomes
 rf_test_predictions <- predict(
   rf_model,
@@ -615,6 +620,7 @@ rf_test_specificity
 ```
 Training performance:
 ```{r}
+#| cache: true
 # Predict training outcomes
 rf_train_predictions <- predict(
   rf_model,
@@ -649,6 +655,7 @@ rf_train_specificity
 
 Train vs Test Performance
 ```{r}
+#| cache: true
 rf_performance <- data.frame(
   Metric = c("Accuracy", "Sensitivity", "Specificity"),
   Training = c(
@@ -680,6 +687,7 @@ knitr::kable(
 
 Variable Importance:
 ```{r}
+#| cache: true
 # Variable importance
 importance(rf_model)
 
@@ -786,6 +794,7 @@ dim(x_train_reduced)
 ```
 Training SVM (using cross validation to tune parameters - only used 3 to save computational time):
 ```{r}
+#| cache: true
 library(LiblineaR)
 
 cost_values <- 10^seq(-4, 2)
@@ -818,6 +827,7 @@ best_cost
 ```
 
 ```{r}
+#| cache: true
 svm_model_embed <- LiblineaR(
   data = x_train_reduced,
   target = y_train,
@@ -829,6 +839,7 @@ svm_model_embed <- LiblineaR(
 
 Next, we evaluated the model on the test data set to compare its performance with the standard SVM performance. First, we transform the test data set.
 ```{r}
+#| cache: true
 # Construct reduced numerical test matrix
 x_test_reduced <- do.call(cbind, lapply(predictors, function(var) {
 
@@ -860,6 +871,7 @@ ncol(x_train_reduced) == ncol(x_test_reduced)
 ```
 Test accuracy evaluation
 ```{r}
+#| cache: true
 # Predict test outcomes
 test_predictions_embed <- predict(
   svm_model_embed, x_test_reduced
@@ -905,6 +917,7 @@ test_specificity_embed
 ```
 Training data set performance:
 ```{r}
+#| cache: true
 # Predict training outcomes
 train_predictions_embed <- predict(
   svm_model_embed, x_train_reduced
@@ -950,6 +963,7 @@ train_specificity_embed
 ```
 Train vs Test comparison:
 ```{r}
+#| cache: true
 # Create model performance comparison table
 model_performance_embed <- data.frame(
   Metric = c("Accuracy", "Sensitivity", "Specificity"),
@@ -981,131 +995,14 @@ knitr::kable(
   caption = "Training and Test Performance of the Semantic Embedding SVM"
 )
 ```
-The lower predictive performance of the semantic embedding SVM suggests that linguistic similarity does not necessarily correspond to similarity in wildfire resilience. Although the pretrained language model captures contextual relationships between construction materials, these relationships may not align with their physical properties or empirical associations with structural damage. To ensure the soundness of the model itself is preserved, we also ran the version below with no dimensional reduction:
-```{r}
-# Construct full-dimensional training embedding matrix
-x_train_full <- do.call(cbind, lapply(predictors, function(var) {
+The lower predictive performance of the semantic embedding SVM suggests that linguistic similarity does not necessarily correspond to similarity in wildfire resilience. Although the pretrained language model captures contextual relationships between construction materials, these relationships may not align with their physical properties or empirical associations with structural damage. 
 
-  info <- embedding_info[[var]]
+To investigate whether dimensionality reduction contributed to the lower predictive performance, we also trained an SVM using the full 3,456-dimensional semantic embeddings. The unreduced model achieved a test accuracy of 85.21%, sensitivity of 77.56%, and specificity of 96.13%, nearly identical to those of the reduced model (85.22%, 77.64%, and 96.03%, respectively). Both semantic embedding models underperformed the traditional SVM in overall accuracy and sensitivity.
 
-  values <- trimws(as.character(fire_train[[var]]))
-  values[is.na(values) | values == ""] <- "Unknown"
-
-  E <- scale(info$embeddings,
-             center = info$center,
-             scale = FALSE)
-
-  E[match(values, rownames(E)), , drop = FALSE]
-}))
-
-dim(x_train_full)
-```
-Training SVM using the same best cost from previous cv.
-```{r}
-best_cost_full <- best_cost
-
-svm_model_full <- LiblineaR(
-  data = x_train_full,
-  target = y_train,
-  type = 2,
-  cost = best_cost_full,
-  bias = 1
-)
-```
-Employing the svm version with no dimensional reduction
-```{r}
-x_test_full <- do.call(cbind, lapply(predictors, function(var) {
-
-  info <- embedding_info[[var]]
-
-  values <- trimws(as.character(fire_test[[var]]))
-  values[is.na(values) | values == ""] <- "Unknown"
-  categories <- unique(values)
-
-  descriptions <- paste(gsub("\\.", " ", var), categories)
-
-  E <- as.matrix(model$encode(
-    as.list(descriptions),
-    normalize_embeddings = TRUE
-  ))
-
-  E <- scale(E, center = info$center, scale = FALSE)
-
-  E[match(values, categories), , drop = FALSE]
-}))
-
-dim(x_test_full)
-```
-Training and test prediction
-```{r}
-# Predict test outcomes
-test_predictions_full <- predict(
-  svm_model_full, x_test_full
-)$predictions
-
-# Convert predictions back to labels
-test_predictions_full <- factor(
-  test_predictions_full,
-  levels = c(1, 2),
-  labels = c("No Damage", "Damaged")
-)
-
-# Confusion matrix
-test_table_full <- table(
-  Actual = test_actual,
-  Predicted = test_predictions_full
-)
-
-test_table_full
-
-# Calculate performance metrics
-test_accuracy_full <- mean(test_predictions_full == test_actual)
-
-test_sensitivity_full <- test_table_full["Damaged", "Damaged"] /
-  sum(test_table_full["Damaged", ])
-
-test_specificity_full <- test_table_full["No Damage", "No Damage"] /
-  sum(test_table_full["No Damage", ])
-
-test_accuracy_full
-test_sensitivity_full
-test_specificity_full
-
-# Predict training outcomes
-train_predictions_full <- predict(
-  svm_model_full, x_train_full
-)$predictions
-
-# Convert predictions back to labels
-train_predictions_full <- factor(
-  train_predictions_full,
-  levels = c(1, 2),
-  labels = c("No Damage", "Damaged")
-)
-
-# Confusion matrix
-train_table_full <- table(
-  Actual = train_actual,
-  Predicted = train_predictions_full
-)
-
-train_table_full
-
-# Calculate performance metrics
-train_accuracy_full <- mean(train_predictions_full == train_actual)
-
-train_sensitivity_full <- train_table_full["Damaged", "Damaged"] /
-  sum(train_table_full["Damaged", ])
-
-train_specificity_full <- train_table_full["No Damage", "No Damage"] /
-  sum(train_table_full["No Damage", ])
-
-train_accuracy_full
-train_sensitivity_full
-train_specificity_full
-```
+These results suggest that dimensionality reduction was not the primary cause of the lower predictive performance. Rather, the limitations may stem from the semantic representation itself. Given the substantially higher computational cost and negligible performance improvement, we omitted the implementation of the unreduced model from this file to reduce computational runtime and improve reproducibility.
 
 Comparison across all SVMs:
+
 ```{r}
 comparison_all <- data.frame(
   Metric = c("Accuracy", "Sensitivity", "Specificity"),
@@ -1122,10 +1019,11 @@ comparison_all <- data.frame(
     test_specificity_embed
   ),
 
+  # Previously obtained results without dimensionality reduction
   Semantic_Full = c(
-    test_accuracy_full,
-    test_sensitivity_full,
-    test_specificity_full
+    0.8521185,
+    0.7756365,
+    0.9612731
   )
 )
 
@@ -1146,6 +1044,7 @@ knitr::kable(
   caption = "Test Performance Comparison of Three SVM Models"
 )
 ```
+
 # Interactive Visualization
 ```{r}
 library(leaflet)
@@ -1265,4 +1164,13 @@ shinyApp(ui = ui, server = server)
 
 Using R's Leaflet and Shiny, we built an interactive map of California where you can filter through the predictor variables we used and see where the damaged and not damaged structures are. The interface is pretty easy to understand. We are first shown a map with all points from the data set with available coordinates. Then, we have a side panel with each of the predictors we used in our models. Some of the structural type predictors are roof construction or fence attached. With each predictor, there is a drop down bar that lets you filter through the structural type. We think this interactive map might be useful because you can mix different structures to see how common it is to have those combinations, or if any structures sharing such combinations have a history of being damaged by fire. 
 
+# Conclusions and Limitations
+Our results demonstrate that machine learning models can use structural characteristics to predict residential wildfire damage with relatively high accuracy. The traditional linear SVM achieved the highest overall test accuracy of 86.80%, compared to 86.11% for the Random Forest and 85.22% for the reduced semantic embedding SVM. Although the Random Forest was slightly more sensitive in identifying damaged properties (81.02%), the traditional SVM demonstrated the highest specificity (95.66%). These results suggest that a relatively simple linear classification model can perform comparably to more complex approaches when predicting wildfire damage using categorical structural characteristics.
 
+The Random Forest variable importance analysis identified exterior siding, eaves, and roof construction as the most informative predictors of structural damage. This suggests that characteristics of a building's exterior may provide particularly useful information when assessing residential wildfire resilience. However, importantly, variable importance reflects predictive associations rather than causal relationships, and further research would be necessary to determine whether modifying these characteristics directly reduces wildfire damage.
+
+Our semantic embedding extension did not meaningfully improve predictive performance. Despite incorporating contextual relationships between building materials and structural characteristics, both semantic embedding SVMs performed worse than the traditional SVM. This suggests that linguistic similarity learned by pretrained language models does not necessarily capture the physical properties and fire-resistant characteristics most relevant to wildfire damage prediction. Overall, our findings demonstrate that structural characteristics alone provide meaningful predictive information, but more complex representations do not necessarily translate into better classification performance.
+
+There are several limitations to our analysis. First, our models only incorporated nine structural characteristics and did not account for other environmental and fire-related factors, including fire intensity, wind conditions, surrounding vegetation, etc. These variables may influence whether a structure survives a wildfire and could improve predictive performance if incorporated into future models. Second, our analysis relies on the CAL FIRE DINS dataset, which represents structures inspected within California's State Responsibility Area and may contain incomplete or biased observations. Additionally, our findings may not generalize to regions with different climates, building practices, and wildfire conditions.
+
+Ultimately, our analysis highlights the potential of machine learning as a tool for identifying structural characteristics associated with residential wildfire resilience. Although our models cannot establish causation or fully account for the complexity of wildfire behavior, they provide insight into which building characteristics are most informative when predicting structural damage. Future research incorporating environmental conditions, additional geographic regions, and more comprehensive building characteristics could improve predictive performance and help inform more effective wildfire-resistant construction practices and building regulations.
