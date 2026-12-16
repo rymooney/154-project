@@ -4,6 +4,10 @@ format: html
 author: Veronica De Leon, Ryan Mooney, Amber Feng
 ---
 
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+```
+
 # Data Selection and Research Question
 
 From January 7 to 31, 2025, 14 destructive wildfires affected the Los Angeles metropolitan area and San Diego County in California, United States. The wildfires killed at least 31 people, forced more than 200,000 to evacuate, destroyed around 20,000 homes and structures, and burned more than 57,529 acres. However, while some houses were completely destroyed, others in the same neighborhoods remained largely intact.
@@ -18,13 +22,13 @@ We will begin with data preparation and exploratory data analysis, addressing mi
 
 # Exploratory Data Analysis and Data Preparation
 
-```{r}
+```{r, message = FALSE, warning = FALSE}
 library(ggplot2)
 library(dplyr)
 library(e1071)
 ```
 
-```{r}
+```{r, results = 'hide'}
 fire_data <- read.csv("fire-data.csv")
 
 head(fire_data)
@@ -167,7 +171,7 @@ fire_data_new |>
 
 
 It is also important to look at the limitations of our dataset in terms of missing data.
-```{r}
+```{r, results = 'hide'}
 list(colSums(is.na(fire_data_new)))
 
 ```
